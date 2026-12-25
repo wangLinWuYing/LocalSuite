@@ -1,6 +1,8 @@
-# macOS 本地原生个人效率生态（LocalSuite）
+# LocalSuite — macOS 本地原生个人效率生态
 
 > **零第三方依赖 · 纯原生 Swift / AppKit / SwiftUI · 100% 本地隐私 · 单品独立、合体增效**
+>
+> 🌐 **官网门户**：[https://wanglinwuying.github.io/LocalSuite/](https://wanglinwuying.github.io/LocalSuite/) · 📐 **协议规范**：[PROTOCOL.md](PROTOCOL.md)
 
 这套由四款独立 macOS 原生应用组成的小生态，完整覆盖知识工作者与长篇创作者每天的四个核心环节：**捕获素材 → 规划与专注 → 深度创作与交稿 → 节奏观测与复盘**。
 
