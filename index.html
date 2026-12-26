@@ -696,6 +696,53 @@
       color: var(--ink-tertiary);
     }
 
+    /* Apple Shortcuts Recipes */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recipe-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .recipe-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .recipe-step {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .recipe-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     /* Privacy Manifesto (Apple Privacy Style) */
     .principles-grid {
       display: grid;
@@ -855,6 +902,7 @@
     @media (max-width: 860px) {
       .bento-grid { grid-template-columns: 1fr; }
       .principles-grid { grid-template-columns: 1fr; gap: 28px; }
+      .recipes-grid { grid-template-columns: 1fr; }
       .selector-grid { grid-template-columns: repeat(2, 1fr); }
       .handoff-visual { grid-template-columns: 1fr; gap: 18px; }
       .handoff-connector { flex-direction: row; justify-content: flex-start; }
@@ -955,11 +1003,11 @@
             </div>
             <p class="tile-lead" data-i18n="cs_lead">键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。</p>
             <div class="window-frame">
-              <img src="assets/screenshots/clipstack.png" alt="ClipStack" loading="lazy" />
+              <img src="assets/screenshots/clipstack.png" data-light="assets/screenshots/clipstack.png" data-dark="assets/screenshots/clipstack-dark.png" alt="ClipStack" loading="lazy" />
             </div>
             <ul class="tile-points">
               <li data-i18n="cs_p1">⌘K 一键将文本、截图与 OCR 引文送入 MarkWrite 素材箱，或转为 CalendarTodo 待办</li>
-              <li data-i18n="cs_p2">响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听</li>
+              <li data-i18n="cs_p2">响应 CalendarTodo 会前提醒与番茄专注，会议或专注期间自动隐身静默</li>
               <li data-i18n="cs_p3">加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发</li>
             </ul>
             <div class="tile-actions">
@@ -1113,6 +1161,38 @@
               <span class="handoff-privacy" id="flowPrivacy"></span>
             </div>
           </div>
+
+          <div class="recipes-grid" aria-label="Apple Shortcuts Recipes">
+            <div class="recipe-card">
+              <div class="recipe-title" data-i18n="rec1_t">快捷指令 · 一键进入深度写作</div>
+              <div class="recipe-steps">
+                <div class="recipe-step"><span class="mineral-dot" style="background:#DF6B27"></span><span data-i18n="rec1_s1">CalendarTodo · 开启 25 分钟番茄专注</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#1D6FE2"></span><span data-i18n="rec1_s2">ClipStack · 静音暂停剪贴板监听</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#C83C2E"></span><span data-i18n="rec1_s3">MarkWrite · 切入无打扰专注模式</span></div>
+              </div>
+              <div class="recipe-foot">AppIntents · macOS Shortcuts</div>
+            </div>
+
+            <div class="recipe-card">
+              <div class="recipe-title" data-i18n="rec2_t">快捷指令 · 剪贴板灵感入书稿</div>
+              <div class="recipe-steps">
+                <div class="recipe-step"><span class="mineral-dot" style="background:#1D6FE2"></span><span data-i18n="rec2_s1">ClipStack · 读取最新非加密剪贴</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#C83C2E"></span><span data-i18n="rec2_s2">MarkWrite · 附时间戳写入素材收集.md</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#C83C2E"></span><span data-i18n="rec2_s3">MarkWrite · ⌥⌘V 随时回查工作区短语</span></div>
+              </div>
+              <div class="recipe-foot">AppIntents + clipstack://search</div>
+            </div>
+
+            <div class="recipe-card">
+              <div class="recipe-title" data-i18n="rec3_t">快捷指令 · 每日收工复盘</div>
+              <div class="recipe-steps">
+                <div class="recipe-step"><span class="mineral-dot" style="background:#1E8C76"></span><span data-i18n="rec3_s1">ActivityLogger · 获取今日加密节奏摘要</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#DF6B27"></span><span data-i18n="rec3_s2">CalendarTodo · 一键导出三合一今日手记</span></div>
+                <div class="recipe-step"><span class="mineral-dot" style="background:#C83C2E"></span><span data-i18n="rec3_s3">MarkWrite · 自动打开润色并归档</span></div>
+              </div>
+              <div class="recipe-foot">AppIntents + 0o600 Snapshot</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1241,7 +1321,7 @@
         cs_role: "剪贴板与素材捕获",
         cs_lead: "键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。",
         cs_p1: "⌘K 一键将文本、截图与 OCR 引文送入 MarkWrite 素材箱，或转为 CalendarTodo 待办",
-        cs_p2: "响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听",
+        cs_p2: "响应 CalendarTodo 会前提醒与番茄专注，会议或专注期间自动隐身静默",
         cs_p3: "加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发",
         ct_role: "日程、待办与专注",
         ct_lead: "屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。",
@@ -1261,6 +1341,18 @@
         link_dl: "下载",
         cont_title: "自然的连续协同。",
         cont_desc: "不改变任何一款单品的简洁界面，只在真实的工作流交界点悄然衔接。",
+        rec1_t: "快捷指令 · 一键进入深度写作",
+        rec1_s1: "CalendarTodo · 开启 25 分钟番茄专注",
+        rec1_s2: "ClipStack · 静音暂停剪贴板监听",
+        rec1_s3: "MarkWrite · 切入无打扰专注模式",
+        rec2_t: "快捷指令 · 剪贴板灵感入书稿",
+        rec2_s1: "ClipStack · 读取最新非加密剪贴",
+        rec2_s2: "MarkWrite · 附时间戳写入素材收集.md",
+        rec2_s3: "MarkWrite · ⌥⌘V 随时回查工作区短语",
+        rec3_t: "快捷指令 · 每日收工复盘",
+        rec3_s1: "ActivityLogger · 获取今日加密节奏摘要",
+        rec3_s2: "CalendarTodo · 一键导出三合一今日手记",
+        rec3_s3: "MarkWrite · 自动打开润色并归档",
         priv_title: "隐私，生而如此。",
         priv_desc: "所有协同均基于 macOS 原生系统能力完成，不建账号、不连云端、不驻留后台守护进程。",
         pr1_t: "严格的数据边界",
@@ -1298,7 +1390,7 @@
         cs_role: "Clipboard & Capture",
         cs_lead: "Keyboard-first clipboard manager with SQLite FTS5 search, offline Vision OCR, floating pins, and a Touch ID encrypted vault.",
         cs_p1: "Send text, screenshots, and OCR quotes to MarkWrite Inbox or CalendarTodo via ⌘K",
-        cs_p2: "Automatically enters incognito pause when CalendarTodo fires a pre-meeting alert",
+        cs_p2: "Auto-mutes on CalendarTodo pre-meeting alerts or Pomodoro focus sessions",
         cs_p3: "Vault and burn-after-paste entries are strictly isolated from cross-app actions",
         ct_role: "Schedule, Todos & Focus",
         ct_lead: "Screen-edge sidebar for Apple Calendar and Reminders with pre-meeting join alerts, smart gap advice, and Pomodoro rain noise.",
@@ -1318,6 +1410,18 @@
         link_dl: "Download",
         cont_title: "Effortless local continuity.",
         cont_desc: "Quiet connections right where your workflow naturally hands off from one app to the next.",
+        rec1_t: "Shortcut · Enter Deep Writing",
+        rec1_s1: "CalendarTodo · Start 25m Pomodoro focus",
+        rec1_s2: "ClipStack · Mute clipboard monitoring",
+        rec1_s3: "MarkWrite · Activate distraction-free Focus Mode",
+        rec2_t: "Shortcut · Clip to Manuscript",
+        rec2_s1: "ClipStack · Read latest non-vault clip",
+        rec2_s2: "MarkWrite · Append timestamped note to Inbox",
+        rec2_s3: "MarkWrite · Press ⌥⌘V to recall workspace snippets",
+        rec3_t: "Shortcut · Daily Wrap-Up",
+        rec3_s1: "ActivityLogger · Fetch today's rhythm summary",
+        rec3_s2: "CalendarTodo · Export 3-in-1 Daily Note",
+        rec3_s3: "MarkWrite · Open immediately for final polish",
         priv_title: "Privacy, by architecture.",
         priv_desc: "Every integration runs on native macOS primitives — no accounts, no servers, no background daemons.",
         pr1_t: "Strict Data Boundaries",
