@@ -2,9 +2,9 @@
 
 > **零第三方依赖 · 纯原生 Swift / AppKit / SwiftUI · 100% 本地隐私 · 单品独立、合体增效**
 >
-> 🌐 **官网门户**：[https://wanglinwuying.github.io/LocalSuite/](https://wanglinwuying.github.io/LocalSuite/) · 📐 **协议规范**：[PROTOCOL.md](PROTOCOL.md)
+> 🌐 **官网门户**：[https://wanglinwuying.github.io/SuSuite/](https://wanglinwuying.github.io/SuSuite/) · 📐 **协议规范**：[PROTOCOL.md](PROTOCOL.md)
 
-「素序 · SuSuite」（仓库 `LocalSuite`）由四款独立 macOS 原生应用组成，采用统一的**素瓷底色 + 墨炭主体 + 东方矿物釉点缀色**（青金蓝 / 琥珀柿 / 朱砂红 / 松烟青）设计语言，完整覆盖知识工作者与长篇创作者每天的四个核心环节：**捕获素材 → 规划与专注 → 深度创作与交稿 → 节奏观测与复盘**。
+「素序 · SuSuite」由四款独立 macOS 原生应用组成，采用统一的**素瓷底色 + 墨炭主体 + 东方矿物釉点缀色**（青金蓝 / 琥珀柿 / 朱砂红 / 松烟青）设计语言，完整覆盖知识工作者与长篇创作者每天的四个核心环节：**捕获素材 → 规划与专注 → 深度创作与交稿 → 节奏观测与复盘**。
 
 ```mermaid
 flowchart LR

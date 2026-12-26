@@ -1,6 +1,6 @@
 # 素序 · SuSuite 跨应用本地联动协议规范（v1）
 
-本规范定义「素序 · SuSuite」（仓库 `LocalSuite`）旗下 `ClipStack`、`CalendarTodo`、`MarkWrite`、`ActivityLogger` 四款 macOS 原生应用之间的轻量本地通信契约。所有通道均基于 macOS 原生框架实现，**零第三方依赖、零网络通信、零后台常驻守护进程**。
+本规范定义「素序 · SuSuite」旗下 `ClipStack`、`CalendarTodo`、`MarkWrite`、`ActivityLogger` 四款 macOS 原生应用之间的轻量本地通信契约。所有通道均基于 macOS 原生框架实现，**零第三方依赖、零网络通信、零后台常驻守护进程**。
 
 ---
 
