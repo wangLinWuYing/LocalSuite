@@ -427,6 +427,17 @@
       font-size: 12px;
       color: var(--ink-tertiary);
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mineral-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .tile-version {
@@ -937,10 +948,10 @@
                 <img src="assets/icons/clipstack.png" alt="ClipStack" />
                 <div>
                   <div class="tile-name">ClipStack</div>
-                  <div class="tile-role" data-i18n="cs_role">剪贴板与素材捕获</div>
+                  <div class="tile-role"><span class="mineral-dot" style="background:#1D6FE2"></span><span data-i18n="cs_role">剪贴板与素材捕获</span></div>
                 </div>
               </div>
-              <span class="tile-version" data-repo="ClipStack">v2.2.0</span>
+              <span class="tile-version" data-repo="ClipStack">v2.3.0</span>
             </div>
             <p class="tile-lead" data-i18n="cs_lead">键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。</p>
             <div class="window-frame">
@@ -967,19 +978,19 @@
                 <img src="assets/icons/calendartodo.png" alt="CalendarTodo" />
                 <div>
                   <div class="tile-name">CalendarTodo</div>
-                  <div class="tile-role" data-i18n="ct_role">日程、待办与专注</div>
+                  <div class="tile-role"><span class="mineral-dot" style="background:#DF6B27"></span><span data-i18n="ct_role">日程、待办与专注</span></div>
                 </div>
               </div>
-              <span class="tile-version" data-repo="CalendarTodo">v3.2.0</span>
+              <span class="tile-version" data-repo="CalendarTodo">v3.3.0</span>
             </div>
             <p class="tile-lead" data-i18n="ct_lead">屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。</p>
             <div class="window-frame">
-              <img src="assets/screenshots/calendartodo.png" alt="CalendarTodo" loading="lazy" />
+              <img src="assets/screenshots/calendartodo.png" data-light="assets/screenshots/calendartodo.png" data-dark="assets/screenshots/calendartodo-dark.png" alt="CalendarTodo" loading="lazy" />
             </div>
             <ul class="tile-points">
-              <li data-i18n="ct_p1">待办可绑定 MarkWrite 章节与目标字数，卡片内实时展示写作进度并点击直达</li>
-              <li data-i18n="ct_p2">专注番茄钟自动联动 MarkWrite 专注模式，完成后向 ActivityLogger 记入项目工时</li>
-              <li data-i18n="ct_p3">7 天洞察聚合三方节奏，一键生成 Markdown 周报并在 MarkWrite 中打开</li>
+              <li data-i18n="ct_p1">待办可绑定 MarkWrite 章节与目标字数，开启专注自动直达文稿并切入专注模式</li>
+              <li data-i18n="ct_p2">7 天洞察叠加 ActivityLogger 24 小时实际节奏条，计划与实际一目了然</li>
+              <li data-i18n="ct_p3">支持一键生成「今日手记」与「三合一周报」Markdown 并在 MarkWrite 中打开</li>
             </ul>
             <div class="tile-actions">
               <div class="tile-links">
@@ -997,10 +1008,10 @@
                 <img src="assets/icons/markwrite.png" alt="MarkWrite" />
                 <div>
                   <div class="tile-name">MarkWrite</div>
-                  <div class="tile-role" data-i18n="mw_role">长篇写作与排版交稿</div>
+                  <div class="tile-role"><span class="mineral-dot" style="background:#C83C2E"></span><span data-i18n="mw_role">长篇写作与排版交稿</span></div>
                 </div>
               </div>
-              <span class="tile-version" data-repo="MarkWrite">v4.5.0</span>
+              <span class="tile-version" data-repo="MarkWrite">v4.6.0</span>
             </div>
             <p class="tile-lead" data-i18n="mw_lead">为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。</p>
             <div class="window-frame">
@@ -1008,7 +1019,7 @@
             </div>
             <ul class="tile-points">
               <li data-i18n="mw_p1">承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文</li>
-              <li data-i18n="mw_p2">选中句段一键反存为 ClipStack 常用短语，长篇人物设定随手调用</li>
+              <li data-i18n="mw_p2">内置原生 Apple 快捷指令（AppIntents），支持一键打开文稿、写入素材箱与切换专注</li>
               <li data-i18n="mw_p3">保存时仅共享不含正文的脱敏字数快照与写作里程碑</li>
             </ul>
             <div class="tile-actions">
@@ -1027,14 +1038,14 @@
                 <img src="assets/icons/activitylogger.png" alt="ActivityLogger" />
                 <div>
                   <div class="tile-name">ActivityLogger</div>
-                  <div class="tile-role" data-i18n="al_role">加密节奏观测与复盘</div>
+                  <div class="tile-role"><span class="mineral-dot" style="background:#1E8C76"></span><span data-i18n="al_role">加密节奏观测与复盘</span></div>
                 </div>
               </div>
-              <span class="tile-version" data-repo="ActivityLogger">v3.2.0</span>
+              <span class="tile-version" data-repo="ActivityLogger">v3.3.0</span>
             </div>
             <p class="tile-lead" data-i18n="al_lead">纯本地菜单栏节奏统计工具。不保存字符原文与坐标，使用钥匙串密钥逐行 AES-GCM 加密，提供 52 周热力图与本机周报。</p>
             <div class="window-frame">
-              <img src="assets/screenshots/activitylogger.png" alt="ActivityLogger" loading="lazy" />
+              <img src="assets/screenshots/activitylogger.png" data-light="assets/screenshots/activitylogger.png" data-dark="assets/screenshots/activitylogger-dark.png" alt="ActivityLogger" loading="lazy" />
             </div>
             <ul class="tile-points">
               <li data-i18n="al_p1">自动接收 CalendarTodo 专注时段与 MarkWrite 写作里程碑，精准沉淀项目工时</li>
@@ -1234,13 +1245,13 @@
         cs_p3: "加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发",
         ct_role: "日程、待办与专注",
         ct_lead: "屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。",
-        ct_p1: "待办可绑定 MarkWrite 章节与目标字数，卡片内实时展示写作进度并点击直达",
-        ct_p2: "专注番茄钟自动联动 MarkWrite 专注模式，完成后向 ActivityLogger 记入项目工时",
-        ct_p3: "7 天洞察聚合三方节奏，一键生成 Markdown 周报并在 MarkWrite 中打开",
+        ct_p1: "待办可绑定 MarkWrite 章节与目标字数，开启专注自动直达文稿并切入专注模式",
+        ct_p2: "7 天洞察叠加 ActivityLogger 24 小时实际节奏条，计划与实际一目了然",
+        ct_p3: "支持一键生成「今日手记」与「三合一周报」Markdown 并在 MarkWrite 中打开",
         mw_role: "长篇写作与排版交稿",
         mw_lead: "为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。",
         mw_p1: "承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文",
-        mw_p2: "选中句段一键反存为 ClipStack 常用短语，长篇人物设定随手调用",
+        mw_p2: "内置原生 Apple 快捷指令（AppIntents），支持一键打开文稿、写入素材箱与切换专注",
         mw_p3: "保存时仅共享不含正文的脱敏字数快照与写作里程碑",
         al_role: "加密节奏观测与复盘",
         al_lead: "纯本地菜单栏节奏统计工具。不保存字符原文与坐标，使用钥匙串密钥逐行 AES-GCM 加密，提供 52 周热力图与本机周报。",
@@ -1291,13 +1302,13 @@
         cs_p3: "Vault and burn-after-paste entries are strictly isolated from cross-app actions",
         ct_role: "Schedule, Todos & Focus",
         ct_lead: "Screen-edge sidebar for Apple Calendar and Reminders with pre-meeting join alerts, smart gap advice, and Pomodoro rain noise.",
-        ct_p1: "Bind any MarkWrite chapter with a word goal to track live progress on the todo card",
-        ct_p2: "Focus sessions activate MarkWrite Focus Mode and log hours to ActivityLogger",
-        ct_p3: "7-Day Insights blends all three apps and opens weekly Markdown reports in MarkWrite",
+        ct_p1: "Bind any MarkWrite chapter to a todo — starting Focus opens it straight in Focus Mode",
+        ct_p2: "7-Day Insights overlays ActivityLogger's 24h actual rhythm bar beside planned blocks",
+        ct_p3: "One-click Daily Wrap-Up Note and Weekly Markdown Report open directly in MarkWrite",
         mw_role: "Long-Form Writing & Publishing",
         mw_lead: "Native Markdown editor designed for multi-chapter books. Folder-based workspaces, cross-chapter search, and EPUB / Word / PDF export.",
         mw_p1: "Receives ClipStack text and screenshots directly into assets/ with OCR quotes",
-        mw_p2: "Save selected passages back to ClipStack snippets for instant reuse",
+        mw_p2: "Built-in Apple Shortcuts (AppIntents) to open chapters, append notes, and toggle focus",
         mw_p3: "Emits sanitized word-count snapshots and milestones only — never manuscript prose",
         al_role: "Encrypted Rhythm & Reflection",
         al_lead: "Local-only menu bar rhythm tracker with line-by-line Keychain AES-GCM encryption, 52-week heatmaps, and on-device reviews.",
@@ -1454,10 +1465,24 @@
       pre.textContent = lines.join("\n");
     }
 
+    const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function syncThemeScreenshots() {
+      const mode = themeOrder[themeIdx];
+      const useDark = mode === "dark" || (mode === "auto" && systemDarkQuery.matches);
+      document.querySelectorAll("img[data-light][data-dark]").forEach(img => {
+        const target = useDark ? img.getAttribute("data-dark") : img.getAttribute("data-light");
+        if (img.getAttribute("src") !== target) img.setAttribute("src", target);
+      });
+    }
+
     function updateThemeLabel() {
       const mode = themeOrder[themeIdx];
       document.getElementById("themeToggle").textContent = i18n[currentLang]["theme_" + mode];
+      syncThemeScreenshots();
     }
+
+    systemDarkQuery.addEventListener("change", syncThemeScreenshots);
 
     function applyLang() {
       document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";

@@ -65,7 +65,7 @@
 
 | 应用 | 快照路径 | 核心脱敏字段 | 隐私红线 |
 | --- | --- | --- | --- |
-| **ActivityLogger** | `~/Library/Application Support/ActivityLogger/widget-snapshot.json` | `version`, `updatedAt`, `today`, `operations`, `activeSeconds`, `focusBlockCount`, `focusSeconds`, `topCategories`, `last7Days` | 不含备注正文、不含原始事件；默认关闭，用户显式开启 |
+| **ActivityLogger** | `~/Library/Application Support/ActivityLogger/widget-snapshot.json` | `version`, `updatedAt`, `today`, `operations`, `activeSeconds`, `focusBlockCount`, `focusSeconds`, `topCategories`, `last7Days`, `hourlyActiveMinutes`（24 小时脱敏活跃分钟数） | 不含备注正文、不含原始事件；默认关闭，用户显式开启 |
 | **ClipStack** | `~/Library/Application Support/ClipStack/widget-snapshot.json` | `items: [{ kindRaw, preview, alias }]` | 不含加密保险箱条目、不含阅后即焚条目 |
 | **CalendarTodo** | `~/Library/Application Support/CalendarTodo/widget-snapshot.json` | 日程与待办摘要 | 仅本地当前账户可见 |
 | **MarkWrite** | `~/Library/Application Support/墨写/widget-snapshot.json`（保留历史路径兼容） | `version`, `updatedAt`, `today`, `workspaceName`, `activeDocumentName`, `todayWordsDelta`, `activeDocumentWords`, `writingMinutes` | **绝不包含任何稿件正文或文件路径私密段落** |
