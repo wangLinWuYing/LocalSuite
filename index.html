@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalSuite — macOS 原生效率生态</title>
-  <meta name="description" content="ClipStack、CalendarTodo、墨写 MarkWrite、ActivityLogger。四款零第三方依赖的 macOS 原生应用，单独使用轻盈克制，组合使用自然协同。" />
+  <title>素序 · SuSuite — macOS 原生效率生态</title>
+  <meta name="description" content="素序 · SuSuite（ClipStack、CalendarTodo、MarkWrite、ActivityLogger）。四款零第三方依赖的 macOS 原生应用，单独使用轻盈克制，组合使用自然协同。" />
   <link rel="icon" type="image/png" href="assets/icons/markwrite.png" />
   <style>
     :root {
@@ -296,11 +296,10 @@
     }
 
     .dock-app img {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
+      width: 66px;
+      height: 66px;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -411,10 +410,9 @@
     }
 
     .tile-brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      width: 44px;
+      height: 44px;
+      display: block;
     }
 
     .tile-name {
@@ -603,10 +601,9 @@
     }
 
     .handoff-app-head img {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      width: 48px;
+      height: 48px;
+      display: block;
     }
 
     .handoff-app-step {
@@ -763,9 +760,9 @@
     }
 
     .app-toggle img {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      display: block;
     }
 
     .app-toggle-name {
@@ -863,7 +860,7 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <a class="brand" href="#">LocalSuite</a>
+      <a class="brand" href="#" data-i18n="brand_name">素序 · SuSuite</a>
       <nav class="nav-links">
         <a href="#apps" data-i18n="nav_apps">应用套件</a>
         <a href="#continuity" data-i18n="nav_continuity">连续协同</a>
@@ -882,7 +879,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-kicker" data-i18n="hero_kicker">LocalSuite · 专为 macOS 原生打造</div>
+        <div class="hero-kicker" data-i18n="hero_kicker">素序 · SuSuite · 专为 macOS 原生打造</div>
         <h1 data-i18n="hero_title">四款原生应用。<br />一个安静的本地生态。</h1>
         <p class="hero-sub" data-i18n="hero_sub">
           零第三方依赖，纯 Swift 与 AppKit 打造。每款应用都可以独立工作；当你同时使用它们，捕获、规划、写作与复盘便自然连成一体。
@@ -909,8 +906,8 @@
               <span class="dock-dot"></span>
             </a>
             <a class="dock-app" href="#app-markwrite">
-              <span class="dock-tip" data-i18n="name_mw">墨写 MarkWrite</span>
-              <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
+              <span class="dock-tip">MarkWrite</span>
+              <img src="assets/icons/markwrite.png" alt="MarkWrite" />
               <span class="dock-dot"></span>
             </a>
             <a class="dock-app" href="#app-activitylogger">
@@ -950,7 +947,7 @@
               <img src="assets/screenshots/clipstack.png" alt="ClipStack" loading="lazy" />
             </div>
             <ul class="tile-points">
-              <li data-i18n="cs_p1">⌘K 一键将文本、截图与 OCR 引文送入墨写素材箱，或转为 CalendarTodo 待办</li>
+              <li data-i18n="cs_p1">⌘K 一键将文本、截图与 OCR 引文送入 MarkWrite 素材箱，或转为 CalendarTodo 待办</li>
               <li data-i18n="cs_p2">响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听</li>
               <li data-i18n="cs_p3">加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发</li>
             </ul>
@@ -980,9 +977,9 @@
               <img src="assets/screenshots/calendartodo.png" alt="CalendarTodo" loading="lazy" />
             </div>
             <ul class="tile-points">
-              <li data-i18n="ct_p1">待办可绑定墨写章节与目标字数，卡片内实时展示写作进度并点击直达</li>
-              <li data-i18n="ct_p2">专注番茄钟自动联动墨写专注模式，完成后向 ActivityLogger 记入项目工时</li>
-              <li data-i18n="ct_p3">7 天洞察聚合三方节奏，一键生成 Markdown 周报并在墨写中打开</li>
+              <li data-i18n="ct_p1">待办可绑定 MarkWrite 章节与目标字数，卡片内实时展示写作进度并点击直达</li>
+              <li data-i18n="ct_p2">专注番茄钟自动联动 MarkWrite 专注模式，完成后向 ActivityLogger 记入项目工时</li>
+              <li data-i18n="ct_p3">7 天洞察聚合三方节奏，一键生成 Markdown 周报并在 MarkWrite 中打开</li>
             </ul>
             <div class="tile-actions">
               <div class="tile-links">
@@ -997,9 +994,9 @@
           <article class="bento-tile" id="app-markwrite">
             <div class="tile-top">
               <div class="tile-brand">
-                <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
+                <img src="assets/icons/markwrite.png" alt="MarkWrite" />
                 <div>
-                  <div class="tile-name" data-i18n="name_mw">墨写 MarkWrite</div>
+                  <div class="tile-name">MarkWrite</div>
                   <div class="tile-role" data-i18n="mw_role">长篇写作与排版交稿</div>
                 </div>
               </div>
@@ -1007,7 +1004,7 @@
             </div>
             <p class="tile-lead" data-i18n="mw_lead">为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。</p>
             <div class="window-frame">
-              <img src="assets/screenshots/markwrite.png" alt="墨写 MarkWrite" loading="lazy" />
+              <img src="assets/screenshots/markwrite.png" alt="MarkWrite" loading="lazy" />
             </div>
             <ul class="tile-points">
               <li data-i18n="mw_p1">承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文</li>
@@ -1040,8 +1037,8 @@
               <img src="assets/screenshots/activitylogger.png" alt="ActivityLogger" loading="lazy" />
             </div>
             <ul class="tile-points">
-              <li data-i18n="al_p1">自动接收 CalendarTodo 专注时段与墨写写作里程碑，精准沉淀项目工时</li>
-              <li data-i18n="al_p2">内置墨写、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出</li>
+              <li data-i18n="al_p1">自动接收 CalendarTodo 专注时段与 MarkWrite 写作里程碑，精准沉淀项目工时</li>
+              <li data-i18n="al_p2">内置 MarkWrite、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出</li>
               <li data-i18n="al_p3">可选输出 0o600 聚合快照，绝不暴露备注正文与原始键鼠记录</li>
             </ul>
             <div class="tile-actions">
@@ -1124,7 +1121,7 @@
               <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
             </svg>
             <h3 data-i18n="pr1_t">严格的数据边界</h3>
-            <p data-i18n="pr1_d">ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及墨写的稿件正文，永远留在各自应用内，绝不跨应用传递。</p>
+            <p data-i18n="pr1_d">ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及 MarkWrite 的稿件正文，永远留在各自应用内，绝不跨应用传递。</p>
           </div>
 
           <div class="principle">
@@ -1180,7 +1177,7 @@
               <input type="checkbox" value="markwrite" checked />
               <img src="assets/icons/markwrite.png" alt="" />
               <div>
-                <div class="app-toggle-name" data-i18n="short_mw">墨写</div>
+                <div class="app-toggle-name">MarkWrite</div>
                 <div class="app-toggle-sub" data-i18n="sub_mw">长篇写作</div>
               </div>
             </label>
@@ -1205,7 +1202,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>Copyright © 2026 wangLinWuYing · LocalSuite · MIT License</div>
+      <div>Copyright © 2026 wangLinWuYing · 素序 · SuSuite · MIT License</div>
       <div class="footer-links">
         <a href="https://github.com/wangLinWuYing/LocalSuite" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/wangLinWuYing/LocalSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Protocol v1</a>
@@ -1217,30 +1214,29 @@
   <script>
     const i18n = {
       zh: {
+        brand_name: "素序 · SuSuite",
         nav_apps: "应用套件",
         nav_continuity: "连续协同",
         nav_privacy: "架构与隐私",
         nav_install: "安装",
-        hero_kicker: "LocalSuite · 专为 macOS 原生打造",
+        hero_kicker: "素序 · SuSuite · 专为 macOS 原生打造",
         hero_title: "四款原生应用。<br />一个安静的本地生态。",
         hero_sub: "零第三方依赖，纯 Swift 与 AppKit 打造。每款应用都可以独立工作；当你同时使用它们，捕获、规划、写作与复盘便自然连成一体。",
         hero_cta_install: "安装套件",
         hero_cta_proto: "阅读本地联动协议",
         dock_caption: "macOS 14+ · MIT 开源 · 无后台守护进程 · 100% 本地运行",
-        name_mw: "墨写 MarkWrite",
-        short_mw: "墨写",
         apps_title: "各司其职，彼此默契。",
         apps_desc: "没有臃肿的聚合壳，每款应用都按 macOS 原生规范独立设计、独立测试、独立分发。",
         cs_role: "剪贴板与素材捕获",
         cs_lead: "键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。",
-        cs_p1: "⌘K 一键将文本、截图与 OCR 引文送入墨写素材箱，或转为 CalendarTodo 待办",
+        cs_p1: "⌘K 一键将文本、截图与 OCR 引文送入 MarkWrite 素材箱，或转为 CalendarTodo 待办",
         cs_p2: "响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听",
         cs_p3: "加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发",
         ct_role: "日程、待办与专注",
         ct_lead: "屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。",
-        ct_p1: "待办可绑定墨写章节与目标字数，卡片内实时展示写作进度并点击直达",
-        ct_p2: "专注番茄钟自动联动墨写专注模式，完成后向 ActivityLogger 记入项目工时",
-        ct_p3: "7 天洞察聚合三方节奏，一键生成 Markdown 周报并在墨写中打开",
+        ct_p1: "待办可绑定 MarkWrite 章节与目标字数，卡片内实时展示写作进度并点击直达",
+        ct_p2: "专注番茄钟自动联动 MarkWrite 专注模式，完成后向 ActivityLogger 记入项目工时",
+        ct_p3: "7 天洞察聚合三方节奏，一键生成 Markdown 周报并在 MarkWrite 中打开",
         mw_role: "长篇写作与排版交稿",
         mw_lead: "为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。",
         mw_p1: "承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文",
@@ -1248,8 +1244,8 @@
         mw_p3: "保存时仅共享不含正文的脱敏字数快照与写作里程碑",
         al_role: "加密节奏观测与复盘",
         al_lead: "纯本地菜单栏节奏统计工具。不保存字符原文与坐标，使用钥匙串密钥逐行 AES-GCM 加密，提供 52 周热力图与本机周报。",
-        al_p1: "自动接收 CalendarTodo 专注时段与墨写写作里程碑，精准沉淀项目工时",
-        al_p2: "内置墨写、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出",
+        al_p1: "自动接收 CalendarTodo 专注时段与 MarkWrite 写作里程碑，精准沉淀项目工时",
+        al_p2: "内置 MarkWrite、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出",
         al_p3: "可选输出 0o600 聚合快照，绝不暴露备注正文与原始键鼠记录",
         link_dl: "下载",
         cont_title: "自然的连续协同。",
@@ -1257,7 +1253,7 @@
         priv_title: "隐私，生而如此。",
         priv_desc: "所有协同均基于 macOS 原生系统能力完成，不建账号、不连云端、不驻留后台守护进程。",
         pr1_t: "严格的数据边界",
-        pr1_d: "ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及墨写的稿件正文，永远留在各自应用内，绝不跨应用传递。",
+        pr1_d: "ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及 MarkWrite 的稿件正文，永远留在各自应用内，绝不跨应用传递。",
         pr2_t: "零后台守护进程",
         pr2_d: "仅使用 URL Scheme、DistributedNotificationCenter 与 0o600 只读聚合快照。未安装的兄弟应用零占用、零打扰。",
         pr3_t: "文件即数据",
@@ -1275,18 +1271,17 @@
         theme_dark: "深色"
       },
       en: {
+        brand_name: "SuSuite",
         nav_apps: "Apps",
         nav_continuity: "Continuity",
         nav_privacy: "Privacy",
         nav_install: "Install",
-        hero_kicker: "LocalSuite · Crafted natively for macOS",
+        hero_kicker: "SuSuite · Crafted natively for macOS",
         hero_title: "Four native apps.<br />One quiet local ecosystem.",
         hero_sub: "Built purely in Swift and AppKit with zero third-party dependencies. Clean and focused alone; naturally connected together.",
         hero_cta_install: "Install Suite",
         hero_cta_proto: "Read Protocol v1",
         dock_caption: "macOS 14+ · MIT Open Source · Zero Daemons · 100% Local",
-        name_mw: "MarkWrite",
-        short_mw: "MarkWrite",
         apps_title: "Focused individually. Seamless together.",
         apps_desc: "No bloated wrapper shell. Each app is independently engineered, tested, and distributed to macOS native standards.",
         cs_role: "Clipboard & Capture",
@@ -1337,10 +1332,10 @@
     const scenarios = [
       {
         tab: { zh: "截图入素材箱", en: "Screenshot → Inbox" },
-        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K", en: "ClipStack · ⌘K" }, title: "ClipStack", desc: { zh: "选中任意文本或截图，按 ⌘K 发送到墨写素材箱，图片自动附带离线 OCR 文字。", en: "Select any clip or screenshot and press ⌘K to send it — along with Vision OCR text — to MarkWrite." } },
+        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K", en: "ClipStack · ⌘K" }, title: "ClipStack", desc: { zh: "选中任意文本或截图，按 ⌘K 发送到 MarkWrite 素材箱，图片自动附带离线 OCR 文字。", en: "Select any clip or screenshot and press ⌘K to send it — along with Vision OCR text — to MarkWrite." } },
         channel: "markwrite://append",
         bridgeLabel: { zh: "图片落盘与引文追加", en: "Asset Copy & Append" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "图片自动归档至工作区 assets/，并向素材收集.md 插入带时间戳的图片与引文块。", en: "Copies the image into workspace assets/ and appends a timestamped image & quote block." } },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "MarkWrite", en: "MarkWrite" }, title: "MarkWrite", desc: { zh: "图片自动归档至工作区 assets/，并向素材收集.md 插入带时间戳的图片与引文块。", en: "Copies the image into workspace assets/ and appends a timestamped image & quote block." } },
         code: "markwrite://append?image=.../clip.png&text=OCR&source=Safari",
         privacy: { zh: "保险箱与阅后即焚条目自动屏蔽", en: "Vault & burn entries excluded" }
       },
@@ -1349,8 +1344,8 @@
         src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 待办", en: "CalendarTodo · Todo" }, title: "CalendarTodo", desc: { zh: "绑定任意 .md 章节并设置字数目标，待办卡片实时展示本地字数进度条。", en: "Bind any .md chapter with a target word count to track live progress on the todo card." } },
         channel: "markwrite://open",
         bridgeLabel: { zh: "点击直达章节", en: "Click to Open" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "点击待办卡片直接拉起对应章节续写，保存后自动同步字数与里程碑。", en: "Clicking opens that exact chapter in MarkWrite; saving refreshes word counts and milestones." } },
-        code: "墨写: ~/Documents/书稿/01.md · 目标: 2000",
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "MarkWrite", en: "MarkWrite" }, title: "MarkWrite", desc: { zh: "点击待办卡片直接拉起对应章节续写，保存后自动同步字数与里程碑。", en: "Clicking opens that exact chapter in MarkWrite; saving refreshes word counts and milestones." } },
+        code: "markwrite: ~/Documents/书稿/01.md · 目标: 2000",
         privacy: { zh: "纯本地文件统计，同步于系统提醒事项备注", en: "Local count synced via Reminders notes" }
       },
       {
@@ -1364,7 +1359,7 @@
       },
       {
         tab: { zh: "专注自动记账", en: "Focus Logging" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 番茄钟", en: "CalendarTodo · Focus" }, title: "CalendarTodo", desc: { zh: "开启番茄钟时联动墨写专注模式，结束时广播实际完成的专注时长与项目名。", en: "Activates MarkWrite Focus Mode on start and broadcasts elapsed project duration on finish." } },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 番茄钟", en: "CalendarTodo · Focus" }, title: "CalendarTodo", desc: { zh: "开启番茄钟时联动 MarkWrite 专注模式，结束时广播实际完成的专注时长与项目名。", en: "Activates MarkWrite Focus Mode on start and broadcasts elapsed project duration on finish." } },
         channel: "DistributedNotification",
         bridgeLabel: { zh: "专注完成事件", en: "Focus Completed" },
         dst: { icon: "assets/icons/activitylogger.png", role: { zh: "ActivityLogger · 加密日志", en: "ActivityLogger · Log" }, title: "ActivityLogger", desc: { zh: "自动以项目名加密写入本地 .al2 日志，并即时更新 52 周节奏热力图。", en: "Encrypts project minutes into local .al2 logs and updates the 52-week heatmap." } },
@@ -1373,12 +1368,21 @@
       },
       {
         tab: { zh: "三合一周报", en: "Weekly Report" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 7 天洞察", en: "CalendarTodo · Insights" }, title: "CalendarTodo", desc: { zh: "融合日程待办、ActivityLogger 活跃块与墨写今日净增字数，一键导出周报。", en: "Combines schedule, ActivityLogger focus blocks, and MarkWrite daily output." } },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 7 天洞察", en: "CalendarTodo · Insights" }, title: "CalendarTodo", desc: { zh: "融合日程待办、ActivityLogger 活跃块与 MarkWrite 今日净增字数，一键导出周报。", en: "Combines schedule, ActivityLogger focus blocks, and MarkWrite daily output." } },
         channel: "0o600 Snapshot",
         bridgeLabel: { zh: "导出并拉起润色", en: "Export & Open" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "写入带日期的 Markdown 周报并自动在墨写中打开，便于润色或导出 PDF。", en: "Writes the dated Markdown report and opens it immediately in MarkWrite." } },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "MarkWrite", en: "MarkWrite" }, title: "MarkWrite", desc: { zh: "写入带日期的 Markdown 周报并自动在 MarkWrite 中打开，便于润色或导出 PDF。", en: "Writes the dated Markdown report and opens it immediately in MarkWrite." } },
         code: "markwrite://open?path=~/Documents/MarkWrite/周报.md",
         privacy: { zh: "仅聚合脱敏数字，不触碰正文", en: "Sanitized metrics only" }
+      },
+      {
+        tab: { zh: "外观联动", en: "Appearance Sync" },
+        src: { icon: "assets/icons/markwrite.png", role: { zh: "素序 · 任意应用", en: "SuSuite · Any App" }, title: "浅色 / 深色 / 跟随系统", desc: { zh: "在任意一款应用设置中切换浅色、深色或跟随系统，通过本机事件总线即时同步。", en: "Switch between Light, Dark, or System in any app to propagate immediately over the local event bus." } },
+        channel: "DistributedNotification",
+        bridgeLabel: { zh: "全局外观事件", en: "Appearance Mode" },
+        dst: { icon: "assets/icons/clipstack.png", role: { zh: "其余三款应用", en: "Sibling Apps" }, title: "明暗一致 · 各自点缀", desc: { zh: "四款应用保持一致的素净明暗基调，同时各自保留青金蓝、琥珀柿、朱砂红与松烟青专属点缀色。", en: "All four apps stay unified in Light/Dark tone while preserving their own signature mineral accent." } },
+        code: "com.wanglinwuying.suite.appearance.changed",
+        privacy: { zh: "仅广播外观模式名称，支持独立开关", en: "Mode string only · opt-out per app" }
       }
     ];
 
