@@ -3,892 +3,826 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LocalSuite — 纯原生、零依赖的 macOS 个人效率生态</title>
-  <meta name="description" content="由 ClipStack、CalendarTodo、墨写 MarkWrite、ActivityLogger 组成的纯本地 macOS 原生效率四件套。零第三方依赖、隐私优先、单品独立、合体增效。" />
+  <title>LocalSuite — macOS 原生效率生态</title>
+  <meta name="description" content="ClipStack、CalendarTodo、墨写 MarkWrite、ActivityLogger。四款零第三方依赖的 macOS 原生应用，单独使用轻盈克制，组合使用自然协同。" />
   <link rel="icon" type="image/png" href="assets/icons/markwrite.png" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --bg-elevated: rgba(255, 255, 255, 0.82);
-      --bg-solid: #ffffff;
-      --bg-subtle: rgba(15, 23, 42, 0.04);
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.10);
-      --indigo: #4f46e5;
-      --teal: #0d9488;
-      --amber: #d97706;
-      --emerald: #059669;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 36px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.12);
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --code-bg: #0f172a;
-      --code-text: #e2e8f0;
-      --mesh-1: rgba(37, 99, 235, 0.11);
-      --mesh-2: rgba(13, 148, 136, 0.09);
-      --mesh-3: rgba(99, 102, 241, 0.09);
+      --canvas: #ffffff;
+      --surface: #f5f5f7;
+      --surface-elevated: #ffffff;
+      --surface-nav: rgba(255, 255, 255, 0.78);
+      --dock-bg: rgba(245, 245, 247, 0.72);
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #86868b;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --link: #0066cc;
+      --segment-track: #e8e8ed;
+      --segment-thumb: #ffffff;
+      --code-bg: #f5f5f7;
+      --code-ink: #1d1d1f;
+      --window-shadow: 0 20px 50px rgba(0, 0, 0, 0.10), 0 2px 10px rgba(0, 0, 0, 0.04);
+      --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
     @media (prefers-color-scheme: dark) {
       :root[data-theme="auto"] {
-        --bg: #090d16;
-        --bg-elevated: rgba(18, 25, 41, 0.78);
-        --bg-solid: #111827;
-        --bg-subtle: rgba(255, 255, 255, 0.05);
-        --text: #f1f5f9;
-        --text-secondary: #cbd5e1;
-        --text-muted: #94a3b8;
-        --border: rgba(255, 255, 255, 0.09);
-        --border-strong: rgba(255, 255, 255, 0.18);
-        --accent: #60a5fa;
-        --accent-soft: rgba(96, 165, 250, 0.14);
-        --indigo: #818cf8;
-        --teal: #2dd4bf;
-        --amber: #fbbf24;
-        --emerald: #34d399;
-        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-        --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.45);
-        --shadow-lg: 0 24px 72px rgba(0, 0, 0, 0.6);
-        --code-bg: #050811;
-        --code-text: #e2e8f0;
-        --mesh-1: rgba(59, 130, 246, 0.16);
-        --mesh-2: rgba(20, 184, 166, 0.12);
-        --mesh-3: rgba(129, 140, 248, 0.14);
+        --canvas: #000000;
+        --surface: #161617;
+        --surface-elevated: #1d1d1f;
+        --surface-nav: rgba(22, 22, 23, 0.78);
+        --dock-bg: rgba(40, 40, 43, 0.68);
+        --ink: #f5f5f7;
+        --ink-secondary: #a1a1a6;
+        --ink-tertiary: #86868b;
+        --hairline: rgba(255, 255, 255, 0.10);
+        --hairline-strong: rgba(255, 255, 255, 0.18);
+        --accent: #0071e3;
+        --accent-hover: #147ce5;
+        --link: #2997ff;
+        --segment-track: #2c2c2e;
+        --segment-thumb: #3a3a3c;
+        --code-bg: #161617;
+        --code-ink: #f5f5f7;
+        --window-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 12px rgba(0, 0, 0, 0.35);
+        --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       }
     }
 
     :root[data-theme="dark"] {
-      --bg: #090d16;
-      --bg-elevated: rgba(18, 25, 41, 0.78);
-      --bg-solid: #111827;
-      --bg-subtle: rgba(255, 255, 255, 0.05);
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --indigo: #818cf8;
-      --teal: #2dd4bf;
-      --amber: #fbbf24;
-      --emerald: #34d399;
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 24px 72px rgba(0, 0, 0, 0.6);
-      --code-bg: #050811;
-      --code-text: #e2e8f0;
-      --mesh-1: rgba(59, 130, 246, 0.16);
-      --mesh-2: rgba(20, 184, 166, 0.12);
-      --mesh-3: rgba(129, 140, 248, 0.14);
+      --canvas: #000000;
+      --surface: #161617;
+      --surface-elevated: #1d1d1f;
+      --surface-nav: rgba(22, 22, 23, 0.78);
+      --dock-bg: rgba(40, 40, 43, 0.68);
+      --ink: #f5f5f7;
+      --ink-secondary: #a1a1a6;
+      --ink-tertiary: #86868b;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --accent: #0071e3;
+      --accent-hover: #147ce5;
+      --link: #2997ff;
+      --segment-track: #2c2c2e;
+      --segment-thumb: #3a3a3c;
+      --code-bg: #161617;
+      --code-ink: #f5f5f7;
+      --window-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 12px rgba(0, 0, 0, 0.35);
+      --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    .bg-mesh {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(640px 420px at 16% 6%, var(--mesh-1), transparent 70%),
-        radial-gradient(600px 420px at 84% 12%, var(--mesh-2), transparent 70%),
-        radial-gradient(680px 480px at 52% 86%, var(--mesh-3), transparent 72%);
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Top Nav */
+    /* Apple-style Global Navigation Bar */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
+      height: 52px;
+      background: var(--surface-nav);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .nav-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 62px;
-      gap: 16px;
+      gap: 20px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
       font-size: 16px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-    }
-
-    .brand-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+      color: var(--ink);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      font-weight: 500;
+      gap: 28px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
 
-    .nav-actions {
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-solid);
-      color: var(--text);
+    .nav-icon-btn {
+      height: 28px;
+      padding: 0 10px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      justify-content: center;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .pill-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+    .nav-icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--hairline-strong);
     }
 
-    .pill-btn.primary {
+    .nav-cta {
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
       background: var(--accent);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
     }
 
     /* Hero */
     .hero {
-      padding: 72px 0 48px;
+      padding: 96px 0 88px;
       text-align: center;
+      background: var(--canvas);
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
+    .hero-kicker {
+      font-size: 14px;
       font-weight: 600;
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-    }
-
-    h1 {
+    .hero h1 {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
+      font-size: clamp(38px, 5.6vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--ink);
       max-width: 820px;
-      margin: 0 auto 18px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(110deg, var(--accent) 0%, var(--indigo) 48%, var(--teal) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      margin: 0 auto 20px;
     }
 
     .hero-sub {
-      font-size: clamp(15px, 2vw, 18px);
-      color: var(--text-secondary);
-      max-width: 680px;
-      margin: 0 auto 32px;
+      font-size: clamp(17px, 2.1vw, 21px);
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+      max-width: 640px;
+      margin: 0 auto 38px;
+      letter-spacing: -0.01em;
     }
 
-    /* macOS Dock Preview */
-    .dock {
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .btn-apple {
       display: inline-flex;
       align-items: center;
-      gap: 18px;
-      padding: 14px 24px;
-      border-radius: 26px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: var(--shadow-lg);
-      margin-bottom: 34px;
-    }
-
-    .dock-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dock-item:hover { transform: translateY(-6px) scale(1.06); }
-
-    .dock-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 15px;
-      object-fit: cover;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-    }
-
-    .dock-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .dock-arrow {
-      color: var(--text-muted);
-      font-size: 14px;
-      opacity: 0.55;
-      margin-bottom: 20px;
-    }
-
-    .hero-cta {
-      display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .btn-lg {
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg-solid);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .btn-lg:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .btn-lg.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.3);
-    }
-
-    .badges-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .badge-chip {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    /* Section chrome */
-    section { padding: 56px 0; }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(24px, 3.2vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* Interactive Workflow Explorer */
-    .workflow-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .scenario-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 26px;
-    }
-
-    .scenario-tab {
-      border: 1px solid var(--border);
-      background: var(--bg-solid);
-      color: var(--text-secondary);
-      border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .scenario-tab:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .scenario-tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
-
-    .flow-stage {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .flow-node {
-      background: var(--bg-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .flow-node img {
-      width: 44px;
       height: 44px;
-      border-radius: 11px;
-      flex-shrink: 0;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.16s ease, transform 0.16s ease;
     }
 
-    .flow-node-role {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 2px;
+    .btn-apple:hover {
+      background: var(--accent-hover);
     }
 
-    .flow-node-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .link-apple {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--link);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .flow-node-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
+    .link-apple:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .flow-bridge {
+    /* Authentic macOS Dock */
+    .dock-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      min-width: 150px;
+      gap: 14px;
+    }
+
+    .macos-dock {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 14px;
+      padding: 12px 18px 10px;
+      border-radius: 24px;
+      background: var(--dock-bg);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .dock-app {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+
+    .dock-app img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .dock-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink-tertiary);
+      margin-top: 5px;
+      opacity: 0.7;
+    }
+
+    .dock-tip {
+      position: absolute;
+      top: -34px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .dock-app:hover .dock-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dock-caption {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.01em;
+    }
+
+    /* Alternating Sections */
+    .band-surface {
+      background: var(--surface);
+      padding: 100px 0;
+    }
+
+    .band-canvas {
+      background: var(--canvas);
+      padding: 100px 0;
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin: 0 auto 56px;
       text-align: center;
     }
 
-    .bridge-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 11.5px;
+    .section-header h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: clamp(28px, 3.8vw, 44px);
       font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 14px;
     }
 
-    .bridge-arrow {
-      font-size: 18px;
-      color: var(--accent);
-      font-weight: 700;
+    .section-header p {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
     }
 
-    .flow-code {
-      background: var(--code-bg);
-      color: var(--code-text);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      overflow-x: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .flow-code .privacy-note {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-      font-size: 12px;
-      color: #34d399;
-      white-space: nowrap;
-    }
-
-    /* Four Apps Grid */
-    .apps-grid {
+    /* Apple Bento Product Grid */
+    .bento-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 24px;
     }
 
-    .app-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+    .bento-tile {
+      background: var(--surface-elevated);
+      border-radius: 28px;
+      padding: 34px 34px 30px;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      border: 1px solid var(--hairline);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .app-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
+    .bento-tile:hover {
+      transform: translateY(-2px);
     }
 
-    .app-card-top {
-      padding: 22px 22px 14px;
+    .tile-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .app-id {
+    .tile-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .app-id img {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    .tile-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     }
 
-    .app-stage {
-      font-size: 11px;
+    .tile-name {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: 21px;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
-    .app-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .tile-role {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      font-weight: 500;
     }
 
-    .live-meta {
-      font-size: 11px;
-      font-weight: 600;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text-muted);
-    }
-
-    .app-scheme {
+    .tile-version {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
-      padding: 4px 9px;
+      color: var(--ink-tertiary);
+      padding: 3px 9px;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
+      background: var(--surface);
     }
 
-    .app-summary {
-      padding: 0 22px 14px;
-      font-size: 13.8px;
-      color: var(--text-secondary);
+    .tile-lead {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      min-height: 46px;
     }
 
-    .app-preview {
-      margin: 0 22px 16px;
-      border-radius: 13px;
+    .window-frame {
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-solid);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--window-shadow);
+      background: var(--surface);
       aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin-bottom: 24px;
     }
 
-    .app-preview img {
+    .window-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Built-in visual card for ActivityLogger (52-week heatmap & focus summary) */
-    .al-visual {
-      width: 100%;
-      height: 100%;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(145deg, rgba(79, 70, 229, 0.08), rgba(13, 148, 136, 0.08));
+    .bento-tile:hover .window-frame img {
+      transform: scale(1.015);
     }
 
-    .al-visual-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .al-lock-badge {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--emerald);
-      font-weight: 600;
-    }
-
-    .heatmap {
-      display: grid;
-      grid-template-columns: repeat(22, 1fr);
-      gap: 4px;
-      margin: 10px 0;
-    }
-
-    .hm-cell {
-      aspect-ratio: 1;
-      border-radius: 3px;
-      background: var(--bg-subtle);
-    }
-
-    .hm-1 { background: rgba(79, 70, 229, 0.22); }
-    .hm-2 { background: rgba(79, 70, 229, 0.46); }
-    .hm-3 { background: rgba(79, 70, 229, 0.72); }
-    .hm-4 { background: #4f46e5; }
-
-    .al-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .al-metric {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .al-metric-val {
-      font-size: 14px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .al-metric-lbl {
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
-    .app-bullets {
+    .tile-points {
       list-style: none;
-      padding: 0 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      gap: 7px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
       flex: 1;
     }
 
-    .app-bullets li {
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
+    .tile-points li {
+      padding-left: 14px;
+      position: relative;
     }
 
-    .app-bullets li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 800;
+    .tile-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink-tertiary);
     }
 
-    .app-footer {
-      padding: 14px 22px 18px;
-      border-top: 1px solid var(--border);
+    .tile-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
     }
 
-    .app-links {
+    .tile-links {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Protocol & Privacy Grid */
-    .proto-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
       gap: 18px;
     }
 
-    .proto-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .proto-tag {
-      display: inline-block;
+    .tile-copy {
+      border: none;
+      background: transparent;
+      color: var(--ink-tertiary);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .tile-copy:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* Continuity Section (Apple Segmented Control) */
+    .continuity-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--segment-track);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--segment-thumb);
+      color: var(--ink);
+      box-shadow: var(--thumb-shadow);
+    }
+
+    .continuity-panel {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 40px 44px;
+      border: 1px solid var(--hairline);
+    }
+
+    .handoff-visual {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .handoff-app {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .handoff-app-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .handoff-app-head img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .handoff-app-step {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    .handoff-app-name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .handoff-app-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .handoff-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 124px;
+    }
+
+    .connector-line {
+      width: 88px;
+      height: 1px;
+      background: var(--hairline-strong);
+      position: relative;
+    }
+
+    .connector-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -3.5px;
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid var(--ink-secondary);
+      border-right: 1.5px solid var(--ink-secondary);
+      transform: rotate(45deg);
+    }
+
+    .connector-label {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .handoff-foot {
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .handoff-proto {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      padding: 6px 12px;
       border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 10px;
+      max-width: 100%;
+      overflow-x: auto;
     }
 
-    .proto-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .handoff-privacy {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
     }
 
-    .proto-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
+    /* Privacy Manifesto (Apple Privacy Style) */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    /* Interactive Homebrew Builder */
-    .install-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
+    .principle {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .install-checks {
+    .principle-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--ink);
+    }
+
+    .principle h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .principle p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Minimal Apple Developer Installer */
+    .installer-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 36px;
+      border: 1px solid var(--hairline);
+    }
+
+    .selector-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .install-opt {
+    .app-toggle {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-solid);
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.16s ease;
     }
 
-    .install-opt.checked {
+    .app-toggle.checked {
       border-color: var(--accent);
-      background: var(--accent-soft);
     }
 
-    .install-opt input {
+    .app-toggle input {
       accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
-    .install-opt img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+    .app-toggle img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
     }
 
-    .install-opt-name {
-      font-size: 13.5px;
-      font-weight: 700;
+    .app-toggle-name {
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1.2;
     }
 
-    .install-opt-role {
+    .app-toggle-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--ink-tertiary);
     }
 
-    .terminal {
-      background: var(--code-bg);
-      color: var(--code-text);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .cmd-box {
+      position: relative;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 18px 20px;
     }
 
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .traffic-lights {
-      display: flex;
-      gap: 7px;
-    }
-
-    .tl { width: 11px; height: 11px; border-radius: 50%; }
-    .tl-r { background: #ff5f57; }
-    .tl-y { background: #febc2e; }
-    .tl-g { background: #28c840; }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.10);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
-
-    .terminal pre {
-      padding: 16px 18px;
+    .cmd-box pre {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.75;
+      color: var(--code-ink);
       overflow-x: auto;
-      white-space: pre;
+      padding-right: 84px;
+    }
+
+    .cmd-copy {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .cmd-copy:hover {
+      background: var(--segment-track);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      margin-top: 28px;
-      color: var(--text-muted);
-      font-size: 13px;
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+      padding: 32px 0 44px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
     }
 
     .footer-inner {
@@ -901,44 +835,45 @@
 
     .footer-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
 
-    @media (max-width: 880px) {
-      .apps-grid { grid-template-columns: 1fr; }
-      .proto-grid { grid-template-columns: 1fr; }
-      .install-checks { grid-template-columns: repeat(2, 1fr); }
-      .flow-stage { grid-template-columns: 1fr; }
-      .flow-bridge { flex-direction: row; justify-content: center; }
+    @media (max-width: 860px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; gap: 28px; }
+      .selector-grid { grid-template-columns: repeat(2, 1fr); }
+      .handoff-visual { grid-template-columns: 1fr; gap: 18px; }
+      .handoff-connector { flex-direction: row; justify-content: flex-start; }
+      .connector-line { width: 32px; }
       .nav-links { display: none; }
-      .dock { gap: 10px; padding: 12px 16px; }
-      .dock-icon { width: 48px; height: 48px; }
-      .dock-arrow { display: none; }
+      .continuity-panel, .installer-sheet, .bento-tile { padding: 24px; }
+      .hero { padding: 64px 0 56px; }
+      .band-surface, .band-canvas { padding: 68px 0; }
+      .dock-app { width: 52px; }
+      .dock-app img { width: 48px; height: 48px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-mesh" aria-hidden="true"></div>
-
   <header>
     <div class="container nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-dot">L</span>
-        <span>LocalSuite</span>
-      </a>
+      <a class="brand" href="#">LocalSuite</a>
       <nav class="nav-links">
-        <a href="#workflow" data-i18n="nav_workflow">闭环联动</a>
-        <a href="#apps" data-i18n="nav_apps">四款应用</a>
-        <a href="#protocol" data-i18n="nav_protocol">本地协议与隐私</a>
-        <a href="#install" data-i18n="nav_install">一键安装</a>
+        <a href="#apps" data-i18n="nav_apps">应用套件</a>
+        <a href="#continuity" data-i18n="nav_continuity">连续协同</a>
+        <a href="#privacy" data-i18n="nav_privacy">架构与隐私</a>
+        <a href="#install" data-i18n="nav_install">安装</a>
       </nav>
-      <div class="nav-actions">
-        <button class="pill-btn" id="langToggle" title="Switch Language">EN</button>
-        <button class="pill-btn" id="themeToggle" title="Toggle Theme">◐</button>
-        <a class="pill-btn primary" href="https://github.com/wangLinWuYing/LocalSuite" target="_blank" rel="noopener">GitHub</a>
+      <div class="nav-controls">
+        <button class="nav-icon-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button class="nav-icon-btn" id="themeToggle" aria-label="Toggle appearance">外观</button>
+        <a class="nav-cta" href="https://github.com/wangLinWuYing/LocalSuite" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </header>
@@ -947,338 +882,320 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span data-i18n="hero_eyebrow">macOS 14+ 原生独立效率四件套 · MIT 开源</span>
-        </div>
-
-        <h1>
-          <span data-i18n="hero_title_1">纯本地、零依赖的</span><br />
-          <span class="gradient-text" data-i18n="hero_title_2">macOS 个人效率工作台</span>
-        </h1>
-
+        <div class="hero-kicker" data-i18n="hero_kicker">LocalSuite · 专为 macOS 原生打造</div>
+        <h1 data-i18n="hero_title">四款原生应用。<br />一个安静的本地生态。</h1>
         <p class="hero-sub" data-i18n="hero_sub">
-          ClipStack、CalendarTodo、墨写 MarkWrite 与 ActivityLogger —— 四款完全独立的 Swift 原生应用。单装轻盈克制，合体自动激活「捕获 → 专注 → 创作 → 复盘」闭环。
+          零第三方依赖，纯 Swift 与 AppKit 打造。每款应用都可以独立工作；当你同时使用它们，捕获、规划、写作与复盘便自然连成一体。
         </p>
 
-        <div class="dock" aria-label="LocalSuite Apps">
-          <a class="dock-item" href="#app-clipstack">
-            <img class="dock-icon" src="assets/icons/clipstack.png" alt="ClipStack" />
-            <span class="dock-label">ClipStack</span>
-          </a>
-          <span class="dock-arrow">→</span>
-          <a class="dock-item" href="#app-calendartodo">
-            <img class="dock-icon" src="assets/icons/calendartodo.png" alt="CalendarTodo" />
-            <span class="dock-label">CalendarTodo</span>
-          </a>
-          <span class="dock-arrow">→</span>
-          <a class="dock-item" href="#app-markwrite">
-            <img class="dock-icon" src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
-            <span class="dock-label" data-i18n="label_mw">墨写</span>
-          </a>
-          <span class="dock-arrow">→</span>
-          <a class="dock-item" href="#app-activitylogger">
-            <img class="dock-icon" src="assets/icons/activitylogger.png" alt="ActivityLogger" />
-            <span class="dock-label">ActivityLogger</span>
+        <div class="hero-actions">
+          <a class="btn-apple" href="#install" data-i18n="hero_cta_install">安装套件</a>
+          <a class="link-apple" href="https://github.com/wangLinWuYing/LocalSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">
+            <span data-i18n="hero_cta_proto">阅读本地联动协议</span>
+            <span aria-hidden="true">›</span>
           </a>
         </div>
 
-        <div class="hero-cta">
-          <a class="btn-lg primary" href="#install" data-i18n="cta_install">Homebrew 一键安装</a>
-          <a class="btn-lg" href="https://github.com/wangLinWuYing/LocalSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener" data-i18n="cta_proto">查看联动协议 v1</a>
-        </div>
-
-        <div class="badges-row">
-          <span class="badge-chip" data-i18n="badge_1">⚡ 零第三方依赖</span>
-          <span class="badge-chip" data-i18n="badge_2">🔒 100% 本地优先 · 不联网</span>
-          <span class="badge-chip" data-i18n="badge_3">🧩 无后台守护进程</span>
-          <span class="badge-chip" data-i18n="badge_4">🍎 SwiftUI + AppKit 原生打造</span>
+        <div class="dock-stage">
+          <div class="macos-dock" id="macosDock" aria-label="LocalSuite Dock">
+            <a class="dock-app" href="#app-clipstack">
+              <span class="dock-tip">ClipStack</span>
+              <img src="assets/icons/clipstack.png" alt="ClipStack" />
+              <span class="dock-dot"></span>
+            </a>
+            <a class="dock-app" href="#app-calendartodo">
+              <span class="dock-tip">CalendarTodo</span>
+              <img src="assets/icons/calendartodo.png" alt="CalendarTodo" />
+              <span class="dock-dot"></span>
+            </a>
+            <a class="dock-app" href="#app-markwrite">
+              <span class="dock-tip" data-i18n="name_mw">墨写 MarkWrite</span>
+              <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
+              <span class="dock-dot"></span>
+            </a>
+            <a class="dock-app" href="#app-activitylogger">
+              <span class="dock-tip">ActivityLogger</span>
+              <img src="assets/icons/activitylogger.png" alt="ActivityLogger" />
+              <span class="dock-dot"></span>
+            </a>
+          </div>
+          <div class="dock-caption" data-i18n="dock_caption">macOS 14+ · MIT 开源 · 无后台守护进程 · 100% 本地运行</div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Workflow -->
-    <section id="workflow">
+    <!-- Four Apps Bento -->
+    <section class="band-surface" id="apps">
       <div class="container">
-        <div class="section-head">
-          <div class="section-kicker" data-i18n="wf_kicker">LIVE WORKFLOW LOOP</div>
-          <h2 class="section-title" data-i18n="wf_title">单品独立，合体自然长出联动超能力</h2>
-          <p class="section-desc" data-i18n="wf_desc">点击下方 5 个真实高频场景，查看四款应用如何在零后台常驻服务的前提下无缝协作。</p>
+        <div class="section-header">
+          <h2 data-i18n="apps_title">各司其职，彼此默契。</h2>
+          <p data-i18n="apps_desc">没有臃肿的聚合壳，每款应用都按 macOS 原生规范独立设计、独立测试、独立分发。</p>
         </div>
 
-        <div class="workflow-card">
-          <div class="scenario-tabs" id="scenarioTabs"></div>
-
-          <div class="flow-stage" id="flowStage">
-            <div class="flow-node">
-              <img id="srcIcon" src="assets/icons/clipstack.png" alt="" />
-              <div>
-                <div class="flow-node-role" id="srcRole"></div>
-                <div class="flow-node-title" id="srcTitle"></div>
-                <div class="flow-node-desc" id="srcDesc"></div>
-              </div>
-            </div>
-
-            <div class="flow-bridge">
-              <span class="bridge-pill" id="bridgeChannel"></span>
-              <span class="bridge-arrow">⟶</span>
-              <span style="font-size:12px;color:var(--text-muted);" id="bridgeLabel"></span>
-            </div>
-
-            <div class="flow-node">
-              <img id="dstIcon" src="assets/icons/markwrite.png" alt="" />
-              <div>
-                <div class="flow-node-role" id="dstRole"></div>
-                <div class="flow-node-title" id="dstTitle"></div>
-                <div class="flow-node-desc" id="dstDesc"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flow-code">
-            <code id="flowCodeText"></code>
-            <span class="privacy-note" id="flowPrivacy"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Four Apps -->
-    <section id="apps">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker" data-i18n="apps_kicker">THE SUITE</div>
-          <h2 class="section-title" data-i18n="apps_title">四款克制、锋利的原生工具</h2>
-          <p class="section-desc" data-i18n="apps_desc">每一款都经过真机测试与完整单元测试覆盖，可独立通过 Homebrew 或 GitHub Releases 安装。</p>
-        </div>
-
-        <div class="apps-grid">
+        <div class="bento-grid">
           <!-- ClipStack -->
-          <article class="app-card" id="app-clipstack">
-            <div class="app-card-top">
-              <div class="app-id">
+          <article class="bento-tile" id="app-clipstack">
+            <div class="tile-top">
+              <div class="tile-brand">
                 <img src="assets/icons/clipstack.png" alt="ClipStack" />
                 <div>
-                  <div class="app-stage" data-i18n="cs_stage">01 · 捕获与素材</div>
-                  <div class="app-name">ClipStack <span class="live-meta" data-repo="ClipStack"></span></div>
+                  <div class="tile-name">ClipStack</div>
+                  <div class="tile-role" data-i18n="cs_role">剪贴板与素材捕获</div>
                 </div>
               </div>
-              <span class="app-scheme">clipstack://</span>
+              <span class="tile-version" data-repo="ClipStack">v2.1.0</span>
             </div>
-            <p class="app-summary" data-i18n="cs_summary">键盘优先的剪贴板历史管理器，内置 SQLite FTS5 万条级检索、Vision 离线 OCR、屏幕置顶贴图、粘贴栈与 Touch ID 加密保险箱。</p>
-            <div class="app-preview">
-              <img src="assets/screenshots/clipstack.png" alt="ClipStack 双栏历史管理窗口" loading="lazy" />
+            <p class="tile-lead" data-i18n="cs_lead">键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。</p>
+            <div class="window-frame">
+              <img src="assets/screenshots/clipstack.png" alt="ClipStack" loading="lazy" />
             </div>
-            <ul class="app-bullets">
-              <li data-i18n="cs_b1">⌘K 动作面板一键转 CalendarTodo 待办或追加至墨写素材箱</li>
-              <li data-i18n="cs_b2">监听 CalendarTodo 会前提醒，自动隐身暂停监听防投屏社死</li>
-              <li data-i18n="cs_b3">保险箱与阅后即焚条目严格隔离，绝不外发或写入快照</li>
+            <ul class="tile-points">
+              <li data-i18n="cs_p1">⌘K 一键将文本、截图与 OCR 引文送入墨写素材箱，或转为 CalendarTodo 待办</li>
+              <li data-i18n="cs_p2">响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听</li>
+              <li data-i18n="cs_p3">加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发</li>
             </ul>
-            <div class="app-footer">
-              <div class="app-links">
-                <a class="pill-btn primary" href="https://github.com/wangLinWuYing/ClipStack/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download">下载 Release</a>
-                <a class="pill-btn" href="https://github.com/wangLinWuYing/ClipStack" target="_blank" rel="noopener">GitHub</a>
+            <div class="tile-actions">
+              <div class="tile-links">
+                <a class="link-apple" href="https://github.com/wangLinWuYing/ClipStack/releases/latest" target="_blank" rel="noopener"><span data-i18n="link_dl">下载</span> ›</a>
+                <a class="link-apple" href="https://github.com/wangLinWuYing/ClipStack" target="_blank" rel="noopener">GitHub ›</a>
               </div>
-              <button class="pill-btn copy-cask" data-cask="clipstack">brew install clipstack</button>
+              <button class="tile-copy" data-cask="clipstack">brew install clipstack</button>
             </div>
           </article>
 
           <!-- CalendarTodo -->
-          <article class="app-card" id="app-calendartodo">
-            <div class="app-card-top">
-              <div class="app-id">
+          <article class="bento-tile" id="app-calendartodo">
+            <div class="tile-top">
+              <div class="tile-brand">
                 <img src="assets/icons/calendartodo.png" alt="CalendarTodo" />
                 <div>
-                  <div class="app-stage" data-i18n="ct_stage">02 · 规划与专注</div>
-                  <div class="app-name">CalendarTodo <span class="live-meta" data-repo="CalendarTodo"></span></div>
+                  <div class="tile-name">CalendarTodo</div>
+                  <div class="tile-role" data-i18n="ct_role">日程、待办与专注</div>
                 </div>
               </div>
-              <span class="app-scheme">calendartodo://</span>
+              <span class="tile-version" data-repo="CalendarTodo">v3.1.0</span>
             </div>
-            <p class="app-summary" data-i18n="ct_summary">屏幕边缘日程与待办驾驶舱，支持 Apple 日历/提醒事项双向同步、会前强提醒一键入会、会议空档智能规划与番茄钟白噪音。</p>
-            <div class="app-preview">
-              <img src="assets/screenshots/calendartodo.png" alt="CalendarTodo 7 天时间洞察与联动" loading="lazy" />
+            <p class="tile-lead" data-i18n="ct_lead">屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。</p>
+            <div class="window-frame">
+              <img src="assets/screenshots/calendartodo.png" alt="CalendarTodo" loading="lazy" />
             </div>
-            <ul class="app-bullets">
-              <li data-i18n="ct_b1">7 天时间洞察页叠加 ActivityLogger 活跃时长与墨写当日净增字数</li>
-              <li data-i18n="ct_b2">番茄钟启停广播专注事件，完成自动记入 ActivityLogger 项目工时</li>
-              <li data-i18n="ct_b3">一键导出三合一 Markdown 周报并自动通过 markwrite:// 拉起润色</li>
+            <ul class="tile-points">
+              <li data-i18n="ct_p1">待办可绑定墨写章节与目标字数，卡片内实时展示写作进度并点击直达</li>
+              <li data-i18n="ct_p2">专注番茄钟自动联动墨写专注模式，完成后向 ActivityLogger 记入项目工时</li>
+              <li data-i18n="ct_p3">7 天洞察聚合三方节奏，一键生成 Markdown 周报并在墨写中打开</li>
             </ul>
-            <div class="app-footer">
-              <div class="app-links">
-                <a class="pill-btn primary" href="https://github.com/wangLinWuYing/CalendarTodo/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download">下载 Release</a>
-                <a class="pill-btn" href="https://github.com/wangLinWuYing/CalendarTodo" target="_blank" rel="noopener">GitHub</a>
+            <div class="tile-actions">
+              <div class="tile-links">
+                <a class="link-apple" href="https://github.com/wangLinWuYing/CalendarTodo/releases/latest" target="_blank" rel="noopener"><span data-i18n="link_dl">下载</span> ›</a>
+                <a class="link-apple" href="https://github.com/wangLinWuYing/CalendarTodo" target="_blank" rel="noopener">GitHub ›</a>
               </div>
-              <button class="pill-btn copy-cask" data-cask="calendartodo">brew install calendartodo</button>
+              <button class="tile-copy" data-cask="calendartodo">brew install calendartodo</button>
             </div>
           </article>
 
           <!-- MarkWrite -->
-          <article class="app-card" id="app-markwrite">
-            <div class="app-card-top">
-              <div class="app-id">
+          <article class="bento-tile" id="app-markwrite">
+            <div class="tile-top">
+              <div class="tile-brand">
                 <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
                 <div>
-                  <div class="app-stage" data-i18n="mw_stage">03 · 深度创作与交稿</div>
-                  <div class="app-name">墨写 MarkWrite <span class="live-meta" data-repo="MarkWrite"></span></div>
+                  <div class="tile-name" data-i18n="name_mw">墨写 MarkWrite</div>
+                  <div class="tile-role" data-i18n="mw_role">长篇写作与排版交稿</div>
                 </div>
               </div>
-              <span class="app-scheme">markwrite://</span>
+              <span class="tile-version" data-repo="MarkWrite">v4.4.0</span>
             </div>
-            <p class="app-summary" data-i18n="mw_summary">为中文长篇写作设计的 macOS 原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、KaTeX/Mermaid 预览与整书 EPUB / Word / PDF 交稿。</p>
-            <div class="app-preview">
-              <img src="assets/screenshots/markwrite.png" alt="墨写 MarkWrite 工作区界面" loading="lazy" />
+            <p class="tile-lead" data-i18n="mw_lead">为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。</p>
+            <div class="window-frame">
+              <img src="assets/screenshots/markwrite.png" alt="墨写 MarkWrite" loading="lazy" />
             </div>
-            <ul class="app-bullets">
-              <li data-i18n="mw_b1">支持 markwrite://open 与 append，自动承接 ClipStack 素材与周报</li>
-              <li data-i18n="mw_b2">CalendarTodo 开启专注时自动切入专注模式，选中句段可反存 ClipStack 短语</li>
-              <li data-i18n="mw_b3">仅输出不含正文的脱敏字数快照与写作里程碑，守护手稿隐私</li>
+            <ul class="tile-points">
+              <li data-i18n="mw_p1">承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文</li>
+              <li data-i18n="mw_p2">选中句段一键反存为 ClipStack 常用短语，长篇人物设定随手调用</li>
+              <li data-i18n="mw_p3">保存时仅共享不含正文的脱敏字数快照与写作里程碑</li>
             </ul>
-            <div class="app-footer">
-              <div class="app-links">
-                <a class="pill-btn primary" href="https://github.com/wangLinWuYing/MarkWrite/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download">下载 Release</a>
-                <a class="pill-btn" href="https://github.com/wangLinWuYing/MarkWrite" target="_blank" rel="noopener">GitHub</a>
+            <div class="tile-actions">
+              <div class="tile-links">
+                <a class="link-apple" href="https://github.com/wangLinWuYing/MarkWrite/releases/latest" target="_blank" rel="noopener"><span data-i18n="link_dl">下载</span> ›</a>
+                <a class="link-apple" href="https://github.com/wangLinWuYing/MarkWrite" target="_blank" rel="noopener">GitHub ›</a>
               </div>
-              <button class="pill-btn copy-cask" data-cask="markwrite">brew install markwrite</button>
+              <button class="tile-copy" data-cask="markwrite">brew install markwrite</button>
             </div>
           </article>
 
           <!-- ActivityLogger -->
-          <article class="app-card" id="app-activitylogger">
-            <div class="app-card-top">
-              <div class="app-id">
+          <article class="bento-tile" id="app-activitylogger">
+            <div class="tile-top">
+              <div class="tile-brand">
                 <img src="assets/icons/activitylogger.png" alt="ActivityLogger" />
                 <div>
-                  <div class="app-stage" data-i18n="al_stage">04 · 观测与复盘</div>
-                  <div class="app-name">ActivityLogger <span class="live-meta" data-repo="ActivityLogger"></span></div>
+                  <div class="tile-name">ActivityLogger</div>
+                  <div class="tile-role" data-i18n="al_role">加密节奏观测与复盘</div>
                 </div>
               </div>
-              <span class="app-scheme">activitylogger://</span>
+              <span class="tile-version" data-repo="ActivityLogger">v3.1.0</span>
             </div>
-            <p class="app-summary" data-i18n="al_summary">纯本地菜单栏节奏记录与复盘工具。不保存字符原文与坐标，使用本机钥匙串密钥对日志逐行 AES-GCM 加密，提供 52 周热力图与本机 AI 周报。</p>
-            <div class="app-preview">
-              <div class="al-visual">
-                <div class="al-visual-head">
-                  <span data-i18n="al_card_title">52 周节奏热力图 · 本地加密归档</span>
-                  <span class="al-lock-badge">AES-GCM · 0o600</span>
-                </div>
-                <div class="heatmap" id="alHeatmap" aria-hidden="true"></div>
-                <div class="al-metrics">
-                  <div class="al-metric">
-                    <div class="al-metric-val">14.2h</div>
-                    <div class="al-metric-lbl" data-i18n="al_m1">本周深度专注块</div>
-                  </div>
-                  <div class="al-metric">
-                    <div class="al-metric-val">+6,840</div>
-                    <div class="al-metric-lbl" data-i18n="al_m2">墨写脱敏里程碑</div>
-                  </div>
-                  <div class="al-metric">
-                    <div class="al-metric-val">0 KB</div>
-                    <div class="al-metric-lbl" data-i18n="al_m3">云端上传流量</div>
-                  </div>
-                </div>
-              </div>
+            <p class="tile-lead" data-i18n="al_lead">纯本地菜单栏节奏统计工具。不保存字符原文与坐标，使用钥匙串密钥逐行 AES-GCM 加密，提供 52 周热力图与本机周报。</p>
+            <div class="window-frame">
+              <img src="assets/screenshots/activitylogger.png" alt="ActivityLogger" loading="lazy" />
             </div>
-            <ul class="app-bullets">
-              <li data-i18n="al_b1">自动接收 CalendarTodo 专注完成与墨写写作里程碑，精准归档项目工时</li>
-              <li data-i18n="al_b2">默认分类规则内置墨写/开发/设计，支持 52 周热力图与 Markdown 报告</li>
-              <li data-i18n="al_b3">可选导出 0o600 聚合快照，不暴露任何备注正文与原始键鼠记录</li>
+            <ul class="tile-points">
+              <li data-i18n="al_p1">自动接收 CalendarTodo 专注时段与墨写写作里程碑，精准沉淀项目工时</li>
+              <li data-i18n="al_p2">内置墨写、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出</li>
+              <li data-i18n="al_p3">可选输出 0o600 聚合快照，绝不暴露备注正文与原始键鼠记录</li>
             </ul>
-            <div class="app-footer">
-              <div class="app-links">
-                <a class="pill-btn primary" href="https://github.com/wangLinWuYing/ActivityLogger/releases/latest" target="_blank" rel="noopener" data-i18n="btn_download">下载 Release</a>
-                <a class="pill-btn" href="https://github.com/wangLinWuYing/ActivityLogger" target="_blank" rel="noopener">GitHub</a>
+            <div class="tile-actions">
+              <div class="tile-links">
+                <a class="link-apple" href="https://github.com/wangLinWuYing/ActivityLogger/releases/latest" target="_blank" rel="noopener"><span data-i18n="link_dl">下载</span> ›</a>
+                <a class="link-apple" href="https://github.com/wangLinWuYing/ActivityLogger" target="_blank" rel="noopener">GitHub ›</a>
               </div>
-              <button class="pill-btn copy-cask" data-cask="activitylogger">brew install activitylogger</button>
+              <button class="tile-copy" data-cask="activitylogger">brew install activitylogger</button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Protocol & Privacy -->
-    <section id="protocol">
+    <!-- Continuity -->
+    <section class="band-canvas" id="continuity">
       <div class="container">
-        <div class="section-head">
-          <div class="section-kicker" data-i18n="proto_kicker">ZERO-DAEMON ARCHITECTURE</div>
-          <h2 class="section-title" data-i18n="proto_title">三条原生毛细血管，零后台常驻负担</h2>
-          <p class="section-desc" data-i18n="proto_desc">没有第 5 个常驻守护进程、没有云端同步账号、没有私有端口监听。全部复用 macOS 系统级原生机制。</p>
+        <div class="section-header">
+          <h2 data-i18n="cont_title">自然的连续协同。</h2>
+          <p data-i18n="cont_desc">不改变任何一款单品的简洁界面，只在真实的工作流交界点悄然衔接。</p>
         </div>
 
-        <div class="proto-grid">
-          <div class="proto-card">
-            <span class="proto-tag">URL Schemes</span>
-            <h3 data-i18n="p1_title">点对点动作直达</h3>
-            <p data-i18n="p1_desc">四款应用统一开放 clipstack://、calendartodo://、markwrite:// 与 activitylogger://，天然兼容 Apple 快捷指令、Raycast 与 Alfred。</p>
+        <div class="continuity-shell">
+          <div class="segmented-wrap">
+            <div class="segmented" id="scenarioTabs" role="tablist"></div>
           </div>
-          <div class="proto-card">
-            <span class="proto-tag">DistributedNotification</span>
-            <h3 data-i18n="p2_title">毫秒级实时事件广播</h3>
-            <p data-i18n="p2_desc">番茄钟启停、会前提醒、写作里程碑均通过 macOS 原生分布式通知广播，仅携带脱敏元数据，接收方开关完全由用户自主控制。</p>
-          </div>
-          <div class="proto-card">
-            <span class="proto-tag">0o600 JSON Snapshot</span>
-            <h3 data-i18n="p3_title">最小脱敏只读快照</h3>
-            <p data-i18n="p3_desc">仅暴露聚合数字与状态，严守隐私红线：加密日志 .al2、ClipStack 保险箱与阅后即焚条目、墨写稿件正文永不跨应用外泄。</p>
+
+          <div class="continuity-panel">
+            <div class="handoff-visual">
+              <div class="handoff-app">
+                <div class="handoff-app-head">
+                  <img id="srcIcon" src="assets/icons/clipstack.png" alt="" />
+                  <div>
+                    <div class="handoff-app-step" id="srcRole"></div>
+                    <div class="handoff-app-name" id="srcTitle"></div>
+                  </div>
+                </div>
+                <p class="handoff-app-desc" id="srcDesc"></p>
+              </div>
+
+              <div class="handoff-connector">
+                <span class="connector-label" id="bridgeChannel"></span>
+                <div class="connector-line" aria-hidden="true"></div>
+                <span class="connector-label" id="bridgeLabel"></span>
+              </div>
+
+              <div class="handoff-app">
+                <div class="handoff-app-head">
+                  <img id="dstIcon" src="assets/icons/markwrite.png" alt="" />
+                  <div>
+                    <div class="handoff-app-step" id="dstRole"></div>
+                    <div class="handoff-app-name" id="dstTitle"></div>
+                  </div>
+                </div>
+                <p class="handoff-app-desc" id="dstDesc"></p>
+              </div>
+            </div>
+
+            <div class="handoff-foot">
+              <code class="handoff-proto" id="flowCodeText"></code>
+              <span class="handoff-privacy" id="flowPrivacy"></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Homebrew Installer -->
-    <section id="install">
+    <!-- Privacy & Architecture -->
+    <section class="band-surface" id="privacy">
       <div class="container">
-        <div class="section-head">
-          <div class="section-kicker" data-i18n="inst_kicker">ONE-COMMAND SETUP</div>
-          <h2 class="section-title" data-i18n="inst_title">按需勾选，一行命令装齐</h2>
-          <p class="section-desc" data-i18n="inst_desc">全部托管于同一个 Homebrew Tap（wangLinWuYing/tap）。装一款即可独立工作，装多款自动解锁生态联动。</p>
+        <div class="section-header">
+          <h2 data-i18n="priv_title">隐私，生而如此。</h2>
+          <p data-i18n="priv_desc">所有协同均基于 macOS 原生系统能力完成，不建账号、不连云端、不驻留后台守护进程。</p>
         </div>
 
-        <div class="install-box">
-          <div class="install-checks" id="installChecks">
-            <label class="install-opt checked">
+        <div class="principles-grid">
+          <div class="principle">
+            <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="9" rx="2.5"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <h3 data-i18n="pr1_t">严格的数据边界</h3>
+            <p data-i18n="pr1_d">ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及墨写的稿件正文，永远留在各自应用内，绝不跨应用传递。</p>
+          </div>
+
+          <div class="principle">
+            <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+            </svg>
+            <h3 data-i18n="pr2_t">零后台守护进程</h3>
+            <p data-i18n="pr2_d">仅使用 URL Scheme、DistributedNotificationCenter 与 0o600 只读聚合快照。未安装的兄弟应用零占用、零打扰。</p>
+          </div>
+
+          <div class="principle">
+            <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="9" y1="13" x2="15" y2="13"></line>
+              <line x1="9" y1="17" x2="13" y2="17"></line>
+            </svg>
+            <h3 data-i18n="pr3_t">文件即数据</h3>
+            <p data-i18n="pr3_d">你的书稿是本地 Markdown，你的剪贴板是标准 SQLite，你的日程属于 Apple 日历与提醒事项。随时可备份、可迁移、不受平台锁定。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installer -->
+    <section class="band-canvas" id="install">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="inst_title">按需安装，随时组合。</h2>
+          <p data-i18n="inst_desc">全部应用托管于同一 Homebrew Tap。勾选你需要的工具，复制命令在终端运行即可。</p>
+        </div>
+
+        <div class="installer-sheet">
+          <div class="selector-grid" id="installChecks">
+            <label class="app-toggle checked">
               <input type="checkbox" value="clipstack" checked />
               <img src="assets/icons/clipstack.png" alt="" />
               <div>
-                <div class="install-opt-name">ClipStack</div>
-                <div class="install-opt-role" data-i18n="role_cs">剪贴板素材</div>
+                <div class="app-toggle-name">ClipStack</div>
+                <div class="app-toggle-sub" data-i18n="sub_cs">剪贴板</div>
               </div>
             </label>
-            <label class="install-opt checked">
+            <label class="app-toggle checked">
               <input type="checkbox" value="calendartodo" checked />
               <img src="assets/icons/calendartodo.png" alt="" />
               <div>
-                <div class="install-opt-name">CalendarTodo</div>
-                <div class="install-opt-role" data-i18n="role_ct">日程与专注</div>
+                <div class="app-toggle-name">CalendarTodo</div>
+                <div class="app-toggle-sub" data-i18n="sub_ct">日程待办</div>
               </div>
             </label>
-            <label class="install-opt checked">
+            <label class="app-toggle checked">
               <input type="checkbox" value="markwrite" checked />
               <img src="assets/icons/markwrite.png" alt="" />
               <div>
-                <div class="install-opt-name">MarkWrite</div>
-                <div class="install-opt-role" data-i18n="role_mw">墨写长篇写作</div>
+                <div class="app-toggle-name" data-i18n="short_mw">墨写</div>
+                <div class="app-toggle-sub" data-i18n="sub_mw">长篇写作</div>
               </div>
             </label>
-            <label class="install-opt checked">
+            <label class="app-toggle checked">
               <input type="checkbox" value="activitylogger" checked />
               <img src="assets/icons/activitylogger.png" alt="" />
               <div>
-                <div class="install-opt-name">ActivityLogger</div>
-                <div class="install-opt-role" data-i18n="role_al">节奏与复盘</div>
+                <div class="app-toggle-name">ActivityLogger</div>
+                <div class="app-toggle-sub" data-i18n="sub_al">节奏统计</div>
               </div>
             </label>
           </div>
 
-          <div class="terminal">
-            <div class="terminal-bar">
-              <div class="traffic-lights">
-                <span class="tl tl-r"></span>
-                <span class="tl tl-y"></span>
-                <span class="tl tl-g"></span>
-              </div>
-              <button class="copy-btn" id="copyInstallBtn" data-i18n="btn_copy">复制命令</button>
-            </div>
+          <div class="cmd-box">
+            <button class="cmd-copy" id="copyInstallBtn" data-i18n="btn_copy">复制</button>
             <pre id="installCmd"></pre>
           </div>
         </div>
@@ -1288,9 +1205,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 LocalSuite · Crafted natively in Swift by <a href="https://github.com/wangLinWuYing" target="_blank" rel="noopener" style="text-decoration:underline;">wangLinWuYing</a> · MIT License</div>
+      <div>Copyright © 2026 wangLinWuYing · LocalSuite · MIT License</div>
       <div class="footer-links">
-        <a href="https://github.com/wangLinWuYing/LocalSuite" target="_blank" rel="noopener">LocalSuite Repo</a>
+        <a href="https://github.com/wangLinWuYing/LocalSuite" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/wangLinWuYing/LocalSuite/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Protocol v1</a>
         <a href="https://github.com/wangLinWuYing/homebrew-tap" target="_blank" rel="noopener">Homebrew Tap</a>
       </div>
@@ -1300,220 +1217,202 @@
   <script>
     const i18n = {
       zh: {
-        nav_workflow: "闭环联动",
-        nav_apps: "四款应用",
-        nav_protocol: "本地协议与隐私",
-        nav_install: "一键安装",
-        hero_eyebrow: "macOS 14+ 原生独立效率四件套 · MIT 开源",
-        hero_title_1: "纯本地、零依赖的",
-        hero_title_2: "macOS 个人效率工作台",
-        hero_sub: "ClipStack、CalendarTodo、墨写 MarkWrite 与 ActivityLogger —— 四款完全独立的 Swift 原生应用。单装轻盈克制，合体自动激活「捕获 → 专注 → 创作 → 复盘」闭环。",
-        label_mw: "墨写",
-        cta_install: "Homebrew 一键安装",
-        cta_proto: "查看联动协议 v1",
-        badge_1: "⚡ 零第三方依赖",
-        badge_2: "🔒 100% 本地优先 · 不联网",
-        badge_3: "🧩 无后台守护进程",
-        badge_4: "🍎 SwiftUI + AppKit 原生打造",
-        wf_kicker: "LIVE WORKFLOW LOOP",
-        wf_title: "单品独立，合体自然长出联动超能力",
-        wf_desc: "点击下方 5 个真实高频场景，查看四款应用如何在零后台常驻服务的前提下无缝协作。",
-        apps_kicker: "THE SUITE",
-        apps_title: "四款克制、锋利的原生工具",
-        apps_desc: "每一款都经过真机测试与完整单元测试覆盖，可独立通过 Homebrew 或 GitHub Releases 安装。",
-        cs_stage: "01 · 捕获与素材",
-        cs_summary: "键盘优先的剪贴板历史管理器，内置 SQLite FTS5 万条级检索、Vision 离线 OCR、屏幕置顶贴图、粘贴栈与 Touch ID 加密保险箱。",
-        cs_b1: "⌘K 动作面板一键转 CalendarTodo 待办或追加至墨写素材箱",
-        cs_b2: "监听 CalendarTodo 会前提醒，自动隐身暂停监听防投屏社死",
-        cs_b3: "保险箱与阅后即焚条目严格隔离，绝不外发或写入快照",
-        ct_stage: "02 · 规划与专注",
-        ct_summary: "屏幕边缘日程与待办驾驶舱，支持 Apple 日历/提醒事项双向同步、会前强提醒一键入会、会议空档智能规划与番茄钟白噪音。",
-        ct_b1: "7 天时间洞察页叠加 ActivityLogger 活跃时长与墨写当日净增字数",
-        ct_b2: "番茄钟启停广播专注事件，完成自动记入 ActivityLogger 项目工时",
-        ct_b3: "一键导出三合一 Markdown 周报并自动通过 markwrite:// 拉起润色",
-        mw_stage: "03 · 深度创作与交稿",
-        mw_summary: "为中文长篇写作设计的 macOS 原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、KaTeX/Mermaid 预览与整书 EPUB / Word / PDF 交稿。",
-        mw_b1: "支持 markwrite://open 与 append，自动承接 ClipStack 素材与周报",
-        mw_b2: "CalendarTodo 开启专注时自动切入专注模式，选中句段可反存 ClipStack 短语",
-        mw_b3: "仅输出不含正文的脱敏字数快照与写作里程碑，守护手稿隐私",
-        al_stage: "04 · 观测与复盘",
-        al_summary: "纯本地菜单栏节奏记录与复盘工具。不保存字符原文与坐标，使用本机钥匙串密钥对日志逐行 AES-GCM 加密，提供 52 周热力图与本机 AI 周报。",
-        al_card_title: "52 周节奏热力图 · 本地加密归档",
-        al_m1: "本周深度专注块",
-        al_m2: "墨写脱敏里程碑",
-        al_m3: "云端上传流量",
-        al_b1: "自动接收 CalendarTodo 专注完成与墨写写作里程碑，精准归档项目工时",
-        al_b2: "默认分类规则内置墨写/开发/设计，支持 52 周热力图与 Markdown 报告",
-        al_b3: "可选导出 0o600 聚合快照，不暴露任何备注正文与原始键鼠记录",
-        proto_kicker: "ZERO-DAEMON ARCHITECTURE",
-        proto_title: "三条原生毛细血管，零后台常驻负担",
-        proto_desc: "没有第 5 个常驻守护进程、没有云端同步账号、没有私有端口监听。全部复用 macOS 系统级原生机制。",
-        p1_title: "点对点动作直达",
-        p1_desc: "四款应用统一开放 clipstack://、calendartodo://、markwrite:// 与 activitylogger://，天然兼容 Apple 快捷指令、Raycast 与 Alfred。",
-        p2_title: "毫秒级实时事件广播",
-        p2_desc: "番茄钟启停、会前提醒、写作里程碑均通过 macOS 原生分布式通知广播，仅携带脱敏元数据，接收方开关完全由用户自主控制。",
-        p3_title: "最小脱敏只读快照",
-        p3_desc: "仅暴露聚合数字与状态，严守隐私红线：加密日志 .al2、ClipStack 保险箱与阅后即焚条目、墨写稿件正文永不跨应用外泄。",
-        inst_kicker: "ONE-COMMAND SETUP",
-        inst_title: "按需勾选，一行命令装齐",
-        inst_desc: "全部托管于同一个 Homebrew Tap（wangLinWuYing/tap）。装一款即可独立工作，装多款自动解锁生态联动。",
-        role_cs: "剪贴板素材",
-        role_ct: "日程与专注",
-        role_mw: "墨写长篇写作",
-        role_al: "节奏与复盘",
-        btn_download: "下载 Release",
-        btn_copy: "复制命令",
-        btn_copied: "已复制 ✓"
+        nav_apps: "应用套件",
+        nav_continuity: "连续协同",
+        nav_privacy: "架构与隐私",
+        nav_install: "安装",
+        hero_kicker: "LocalSuite · 专为 macOS 原生打造",
+        hero_title: "四款原生应用。<br />一个安静的本地生态。",
+        hero_sub: "零第三方依赖，纯 Swift 与 AppKit 打造。每款应用都可以独立工作；当你同时使用它们，捕获、规划、写作与复盘便自然连成一体。",
+        hero_cta_install: "安装套件",
+        hero_cta_proto: "阅读本地联动协议",
+        dock_caption: "macOS 14+ · MIT 开源 · 无后台守护进程 · 100% 本地运行",
+        name_mw: "墨写 MarkWrite",
+        short_mw: "墨写",
+        apps_title: "各司其职，彼此默契。",
+        apps_desc: "没有臃肿的聚合壳，每款应用都按 macOS 原生规范独立设计、独立测试、独立分发。",
+        cs_role: "剪贴板与素材捕获",
+        cs_lead: "键盘优先的剪贴板历史管理器，内置 SQLite FTS5 检索、离线 Vision OCR、置顶贴图与 Touch ID 加密保险箱。",
+        cs_p1: "⌘K 一键将文本、截图与 OCR 引文送入墨写素材箱，或转为 CalendarTodo 待办",
+        cs_p2: "响应 CalendarTodo 会前提醒，会议期间自动隐身暂停监听",
+        cs_p3: "加密保险箱与阅后即焚条目严格隔离，绝不参与跨应用外发",
+        ct_role: "日程、待办与专注",
+        ct_lead: "屏幕边缘滑出的原生日程与提醒驾驶舱，支持 EventKit 双向同步、会前强提醒、空档建议与番茄钟白噪音。",
+        ct_p1: "待办可绑定墨写章节与目标字数，卡片内实时展示写作进度并点击直达",
+        ct_p2: "专注番茄钟自动联动墨写专注模式，完成后向 ActivityLogger 记入项目工时",
+        ct_p3: "7 天洞察聚合三方节奏，一键生成 Markdown 周报并在墨写中打开",
+        mw_role: "长篇写作与排版交稿",
+        mw_lead: "为中文长篇写作打造的原生 Markdown 编辑器。文件夹即书稿，支持跨章检索、实时排版与整书 EPUB / Word / PDF 导出。",
+        mw_p1: "承接 ClipStack 文本与截图素材，自动落盘图片至 assets/ 并附 OCR 引文",
+        mw_p2: "选中句段一键反存为 ClipStack 常用短语，长篇人物设定随手调用",
+        mw_p3: "保存时仅共享不含正文的脱敏字数快照与写作里程碑",
+        al_role: "加密节奏观测与复盘",
+        al_lead: "纯本地菜单栏节奏统计工具。不保存字符原文与坐标，使用钥匙串密钥逐行 AES-GCM 加密，提供 52 周热力图与本机周报。",
+        al_p1: "自动接收 CalendarTodo 专注时段与墨写写作里程碑，精准沉淀项目工时",
+        al_p2: "内置墨写、开发与设计分类规则，支持 52 周热力图与 Markdown 报告导出",
+        al_p3: "可选输出 0o600 聚合快照，绝不暴露备注正文与原始键鼠记录",
+        link_dl: "下载",
+        cont_title: "自然的连续协同。",
+        cont_desc: "不改变任何一款单品的简洁界面，只在真实的工作流交界点悄然衔接。",
+        priv_title: "隐私，生而如此。",
+        priv_desc: "所有协同均基于 macOS 原生系统能力完成，不建账号、不连云端、不驻留后台守护进程。",
+        pr1_t: "严格的数据边界",
+        pr1_d: "ActivityLogger 的加密日志、ClipStack 保险箱与阅后即焚记录、以及墨写的稿件正文，永远留在各自应用内，绝不跨应用传递。",
+        pr2_t: "零后台守护进程",
+        pr2_d: "仅使用 URL Scheme、DistributedNotificationCenter 与 0o600 只读聚合快照。未安装的兄弟应用零占用、零打扰。",
+        pr3_t: "文件即数据",
+        pr3_d: "你的书稿是本地 Markdown，你的剪贴板是标准 SQLite，你的日程属于 Apple 日历与提醒事项。随时可备份、可迁移、不受平台锁定。",
+        inst_title: "按需安装，随时组合。",
+        inst_desc: "全部应用托管于同一 Homebrew Tap。勾选你需要的工具，复制命令在终端运行即可。",
+        sub_cs: "剪贴板",
+        sub_ct: "日程待办",
+        sub_mw: "长篇写作",
+        sub_al: "节奏统计",
+        btn_copy: "复制",
+        btn_copied: "已复制",
+        theme_auto: "外观",
+        theme_light: "浅色",
+        theme_dark: "深色"
       },
       en: {
-        nav_workflow: "Workflows",
         nav_apps: "Apps",
-        nav_protocol: "Protocol & Privacy",
+        nav_continuity: "Continuity",
+        nav_privacy: "Privacy",
         nav_install: "Install",
-        hero_eyebrow: "4 Native macOS 14+ Productivity Apps · MIT Open Source",
-        hero_title_1: "Zero-Dependency, Local-First",
-        hero_title_2: "macOS Personal Productivity Suite",
-        hero_sub: "ClipStack, CalendarTodo, MarkWrite, and ActivityLogger — four standalone Swift apps. Clean and lightweight alone; together they form a seamless Capture → Focus → Write → Reflect loop.",
-        label_mw: "MarkWrite",
-        cta_install: "Install via Homebrew",
-        cta_proto: "Read Protocol v1",
-        badge_1: "⚡ Zero 3rd-Party Deps",
-        badge_2: "🔒 100% Local & Offline",
-        badge_3: "🧩 No Background Daemon",
-        badge_4: "🍎 Native SwiftUI + AppKit",
-        wf_kicker: "LIVE WORKFLOW LOOP",
-        wf_title: "Independent by design, effortless together",
-        wf_desc: "Explore 5 real cross-app workflows powered entirely by native macOS URL schemes, distributed notifications, and sanitized local snapshots.",
-        apps_kicker: "THE SUITE",
-        apps_title: "Four sharp, focused native tools",
-        apps_desc: "Each app ships with automated tests and installs independently via Homebrew or GitHub Releases.",
-        cs_stage: "01 · CAPTURE",
-        cs_summary: "Keyboard-first clipboard manager with SQLite FTS5 search, offline Vision OCR, Pin-to-Screen windows, Paste Stack, and a Touch ID AES-256 Vault.",
-        cs_b1: "Send any non-sensitive clip via ⌘K directly to CalendarTodo or MarkWrite Inbox",
-        cs_b2: "Auto-pauses in incognito mode when CalendarTodo triggers a pre-meeting alert",
-        cs_b3: "Locked vault & burn-after-paste entries are strictly blocked from cross-app export",
-        ct_stage: "02 · PLAN & FOCUS",
-        ct_summary: "Edge sidebar & menu bar cockpit for Apple Calendar & Reminders with pre-meeting join alerts, smart gap suggestions, and Pomodoro rain noise.",
-        ct_b1: "7-Day Insights overlays ActivityLogger focus blocks and MarkWrite daily word delta",
-        ct_b2: "Broadcasts Pomodoro start/finish to auto-log project hours in ActivityLogger",
-        ct_b3: "Exports a 3-in-1 Markdown weekly report and opens it immediately in MarkWrite",
-        mw_stage: "03 · WRITE & PUBLISH",
-        mw_summary: "Native macOS Markdown editor crafted for long-form writing. Folder-based books, cross-chapter search, KaTeX/Mermaid preview, and EPUB/Word/PDF export.",
-        mw_b1: "Handles markwrite://open & append for instant material capture and weekly reviews",
-        mw_b2: "Auto-enters Focus Mode during CalendarTodo sessions; save snippets back to ClipStack",
-        mw_b3: "Emits sanitized word-count snapshots & milestones only — never manuscript prose",
-        al_stage: "04 · OBSERVE & REFLECT",
-        al_summary: "Local-only menu bar rhythm tracker. No keystrokes or coordinates stored — line-by-line Keychain AES-GCM encryption, 52-week heatmap & local AI review.",
-        al_card_title: "52-Week Rhythm Heatmap · Encrypted Local Archive",
-        al_m1: "Weekly Focus Blocks",
-        al_m2: "MarkWrite Milestone",
-        al_m3: "Cloud Telemetry",
-        al_b1: "Auto-records completed CalendarTodo focus sessions and MarkWrite writing milestones",
-        al_b2: "Built-in MarkWrite/Dev/Design category rules with 52-week heatmap & MD reports",
-        al_b3: "Optional 0o600 aggregate snapshot — zero private notes or raw input exposed",
-        proto_kicker: "ZERO-DAEMON ARCHITECTURE",
-        proto_title: "Three native channels, zero daemon overhead",
-        proto_desc: "No 5th background service, no cloud account, no open localhost ports. Built strictly on macOS native primitives.",
-        p1_title: "Direct URL Schemes",
-        p1_desc: "clipstack://, calendartodo://, markwrite://, and activitylogger:// work seamlessly across apps, Apple Shortcuts, Raycast, and Alfred.",
-        p2_title: "DistributedNotificationCenter",
-        p2_desc: "Millisecond local broadcasts for Pomodoro focus, upcoming meetings, and writing milestones — every receiver toggle stays under your control.",
-        p3_title: "0o600 Sanitized Snapshots",
-        p3_desc: "Strict privacy redlines: encrypted .al2 logs, ClipStack Vault entries, and MarkWrite prose never leave their respective apps.",
-        inst_kicker: "ONE-COMMAND SETUP",
-        inst_title: "Pick what you need, install in one line",
-        inst_desc: "Distributed via a single Homebrew Tap (wangLinWuYing/tap). Install one or all four.",
-        role_cs: "Clipboard & OCR",
-        role_ct: "Calendar & Focus",
-        role_mw: "Long-Form Writing",
-        role_al: "Rhythm & Insights",
-        btn_download: "Download Release",
-        btn_copy: "Copy Command",
-        btn_copied: "Copied ✓"
+        hero_kicker: "LocalSuite · Crafted natively for macOS",
+        hero_title: "Four native apps.<br />One quiet local ecosystem.",
+        hero_sub: "Built purely in Swift and AppKit with zero third-party dependencies. Clean and focused alone; naturally connected together.",
+        hero_cta_install: "Install Suite",
+        hero_cta_proto: "Read Protocol v1",
+        dock_caption: "macOS 14+ · MIT Open Source · Zero Daemons · 100% Local",
+        name_mw: "MarkWrite",
+        short_mw: "MarkWrite",
+        apps_title: "Focused individually. Seamless together.",
+        apps_desc: "No bloated wrapper shell. Each app is independently engineered, tested, and distributed to macOS native standards.",
+        cs_role: "Clipboard & Capture",
+        cs_lead: "Keyboard-first clipboard manager with SQLite FTS5 search, offline Vision OCR, floating pins, and a Touch ID encrypted vault.",
+        cs_p1: "Send text, screenshots, and OCR quotes to MarkWrite Inbox or CalendarTodo via ⌘K",
+        cs_p2: "Automatically enters incognito pause when CalendarTodo fires a pre-meeting alert",
+        cs_p3: "Vault and burn-after-paste entries are strictly isolated from cross-app actions",
+        ct_role: "Schedule, Todos & Focus",
+        ct_lead: "Screen-edge sidebar for Apple Calendar and Reminders with pre-meeting join alerts, smart gap advice, and Pomodoro rain noise.",
+        ct_p1: "Bind any MarkWrite chapter with a word goal to track live progress on the todo card",
+        ct_p2: "Focus sessions activate MarkWrite Focus Mode and log hours to ActivityLogger",
+        ct_p3: "7-Day Insights blends all three apps and opens weekly Markdown reports in MarkWrite",
+        mw_role: "Long-Form Writing & Publishing",
+        mw_lead: "Native Markdown editor designed for multi-chapter books. Folder-based workspaces, cross-chapter search, and EPUB / Word / PDF export.",
+        mw_p1: "Receives ClipStack text and screenshots directly into assets/ with OCR quotes",
+        mw_p2: "Save selected passages back to ClipStack snippets for instant reuse",
+        mw_p3: "Emits sanitized word-count snapshots and milestones only — never manuscript prose",
+        al_role: "Encrypted Rhythm & Reflection",
+        al_lead: "Local-only menu bar rhythm tracker with line-by-line Keychain AES-GCM encryption, 52-week heatmaps, and on-device reviews.",
+        al_p1: "Auto-records completed CalendarTodo focus sessions and MarkWrite writing milestones",
+        al_p2: "Built-in MarkWrite, development, and design categories with Markdown export",
+        al_p3: "Optional 0o600 aggregate snapshots without exposing private notes or raw input",
+        link_dl: "Download",
+        cont_title: "Effortless local continuity.",
+        cont_desc: "Quiet connections right where your workflow naturally hands off from one app to the next.",
+        priv_title: "Privacy, by architecture.",
+        priv_desc: "Every integration runs on native macOS primitives — no accounts, no servers, no background daemons.",
+        pr1_t: "Strict Data Boundaries",
+        pr1_d: "ActivityLogger encrypted logs, ClipStack vault items, and MarkWrite prose never cross application boundaries.",
+        pr2_t: "Zero Background Daemons",
+        pr2_d: "Built purely on URL schemes, DistributedNotificationCenter, and 0o600 snapshots. Uninstalled apps leave zero footprint.",
+        pr3_t: "Files Over Lock-In",
+        pr3_d: "Manuscripts live as plain Markdown, clipboard history in standard SQLite, and schedules inside Apple Calendar & Reminders.",
+        inst_title: "Install one, or all four.",
+        inst_desc: "Distributed through a single Homebrew Tap. Select the tools you want and copy the command.",
+        sub_cs: "Clipboard",
+        sub_ct: "Schedule",
+        sub_mw: "Writing",
+        sub_al: "Rhythm",
+        btn_copy: "Copy",
+        btn_copied: "Copied",
+        theme_auto: "Auto",
+        theme_light: "Light",
+        theme_dark: "Dark"
       }
     };
 
     const scenarios = [
       {
-        tab: { zh: "截图+OCR直达墨写", en: "Screenshot + OCR → MarkWrite" },
-        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K 动作", en: "ClipStack · ⌘K Action" }, title: "ClipStack", desc: { zh: "选中任意文本、链接或截图，按 ⌘K 一键发送到墨写素材箱（截图自动附 Vision OCR 文字）。", en: "Send any text, link, or screenshot + Vision OCR text directly to MarkWrite Inbox via ⌘K." } },
+        tab: { zh: "截图入素材箱", en: "Screenshot → Inbox" },
+        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K", en: "ClipStack · ⌘K" }, title: "ClipStack", desc: { zh: "选中任意文本或截图，按 ⌘K 发送到墨写素材箱，图片自动附带离线 OCR 文字。", en: "Select any clip or screenshot and press ⌘K to send it — along with Vision OCR text — to MarkWrite." } },
         channel: "markwrite://append",
-        bridgeLabel: { zh: "图片落盘 + OCR 引文", en: "Asset Copy + OCR Quote" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 自动归档", en: "MarkWrite · Auto Archive" }, title: "墨写 MarkWrite", desc: { zh: "自动把截图复制到工作区 assets/，向 素材收集.md 插入图片语法与 OCR 引文并前置聚焦。", en: "Copies the image to workspace assets/, appends Markdown image + OCR quote, and focuses the editor." } },
-        code: "markwrite://append?image=/.../clip.png&text=OCR识别文字&source=Safari",
-        privacy: { zh: "🛡️ 保险箱与阅后即焚条目自动屏蔽", en: "🛡️ Vault & burn entries blocked" }
+        bridgeLabel: { zh: "图片落盘与引文追加", en: "Asset Copy & Append" },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "图片自动归档至工作区 assets/，并向素材收集.md 插入带时间戳的图片与引文块。", en: "Copies the image into workspace assets/ and appends a timestamped image & quote block." } },
+        code: "markwrite://append?image=.../clip.png&text=OCR&source=Safari",
+        privacy: { zh: "保险箱与阅后即焚条目自动屏蔽", en: "Vault & burn entries excluded" }
       },
       {
-        tab: { zh: "写作待办字数进度", en: "Chapter Goal Progress" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 待办卡片", en: "CalendarTodo · Todo Card" }, title: "CalendarTodo", desc: { zh: "新建待办时一键绑定墨写 .md 章节并设置目标字数，卡片内实时显示字数进度条。", en: "Bind any MarkWrite .md chapter with a target word count to see live progress right on the todo card." } },
+        tab: { zh: "待办字数进度", en: "Chapter Goal" },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 待办", en: "CalendarTodo · Todo" }, title: "CalendarTodo", desc: { zh: "绑定任意 .md 章节并设置字数目标，待办卡片实时展示本地字数进度条。", en: "Bind any .md chapter with a target word count to track live progress on the todo card." } },
         channel: "markwrite://open",
-        bridgeLabel: { zh: "点击直达章节编辑", en: "Click to Open Chapter" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 续写", en: "MarkWrite · Resume Writing" }, title: "墨写 MarkWrite", desc: { zh: "点击卡片直接通过 markwrite://open 拉起墨写打开该章节，保存后自动同步字数与里程碑。", en: "Clicking opens the exact chapter in MarkWrite; saving updates word progress & milestones." } },
-        code: "墨写: ~/Documents/书稿/01_退回的信.md  ·  目标: 2000 → 1420 / 2000 字",
-        privacy: { zh: "🛡️ 仅经 Apple 提醒事项备注本地同步", en: "🛡️ Native Reminders notes sync" }
+        bridgeLabel: { zh: "点击直达章节", en: "Click to Open" },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "点击待办卡片直接拉起对应章节续写，保存后自动同步字数与里程碑。", en: "Clicking opens that exact chapter in MarkWrite; saving refreshes word counts and milestones." } },
+        code: "墨写: ~/Documents/书稿/01.md · 目标: 2000",
+        privacy: { zh: "纯本地文件统计，同步于系统提醒事项备注", en: "Local count synced via Reminders notes" }
       },
       {
-        tab: { zh: "开会防共享社死", en: "Meeting Auto-Incognito" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 会前提醒", en: "CalendarTodo · Pre-Meeting Alert" }, title: "CalendarTodo", desc: { zh: "会议前 1–5 分钟弹出毛玻璃强提醒条，同时广播会议即将开始事件。", en: "Fires the pre-meeting banner 1–5m early and broadcasts a meeting-starting event." } },
-        channel: "suite.meeting.starting",
-        bridgeLabel: { zh: "DistributedNotification", en: "DistributedNotification" },
-        dst: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · 自动隐身", en: "ClipStack · Auto Incognito" }, title: "ClipStack", desc: { zh: "自动按会议时长暂停剪贴板监听并弹出橙色 HUD，投屏共享屏幕绝不暴露隐私。", en: "Auto-pauses clipboard monitoring for the meeting duration with an orange HUD." } },
-        code: "DistributedNotification: com.wanglinwuying.suite.meeting.starting { durationMinutes: 45 }",
-        privacy: { zh: "🛡️ 纯本机内存广播，不落盘", en: "🛡️ Local memory-only broadcast" }
+        tab: { zh: "开会自动隐身", en: "Meeting Privacy" },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 会前提醒", en: "CalendarTodo · Alert" }, title: "CalendarTodo", desc: { zh: "会议开始前 1 至 5 分钟弹出提醒条，并向本机广播会议即将开始。", en: "Displays the pre-meeting banner 1–5m ahead and emits a local meeting notification." } },
+        channel: "DistributedNotification",
+        bridgeLabel: { zh: "会议开始事件", en: "Meeting Event" },
+        dst: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · 自动隐身", en: "ClipStack · Incognito" }, title: "ClipStack", desc: { zh: "按会议时长自动暂停剪贴板监听，避免共享屏幕或投屏时暴露私密剪贴板。", en: "Pauses clipboard monitoring for the meeting duration to protect screen sharing." } },
+        code: "com.wanglinwuying.suite.meeting.starting",
+        privacy: { zh: "纯本机内存广播，不落盘", en: "Memory-only local broadcast" }
       },
       {
-        tab: { zh: "专注自动记工时", en: "Pomodoro → Project Log" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 番茄钟", en: "CalendarTodo · Pomodoro" }, title: "CalendarTodo", desc: { zh: "对某条待办开启 25/45m 专注番茄钟，专注完成或结束时广播实际专注时长。", en: "Starts a 25/45m focus session on a todo and broadcasts elapsed minutes on finish." } },
-        channel: "suite.focus.ended",
-        bridgeLabel: { zh: "专注闭环事件", en: "Focus Loop Event" },
-        dst: { icon: "assets/icons/activitylogger.png", role: { zh: "ActivityLogger · 加密归档", en: "ActivityLogger · Encrypted Log" }, title: "ActivityLogger", desc: { zh: "自动以项目名加密写入本地 .al2 日志，同步刷新 52 周热力图与项目工时统计。", en: "Logs project hours encrypted into local .al2 files and refreshes the 52-week heatmap." } },
-        code: "DistributedNotification: com.wanglinwuying.suite.focus.ended { project, elapsedSeconds: 1500 }",
-        privacy: { zh: "🛡️ 钥匙串 AES-GCM 逐行加密", en: "🛡️ Keychain AES-GCM encrypted" }
+        tab: { zh: "专注自动记账", en: "Focus Logging" },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 番茄钟", en: "CalendarTodo · Focus" }, title: "CalendarTodo", desc: { zh: "开启番茄钟时联动墨写专注模式，结束时广播实际完成的专注时长与项目名。", en: "Activates MarkWrite Focus Mode on start and broadcasts elapsed project duration on finish." } },
+        channel: "DistributedNotification",
+        bridgeLabel: { zh: "专注完成事件", en: "Focus Completed" },
+        dst: { icon: "assets/icons/activitylogger.png", role: { zh: "ActivityLogger · 加密日志", en: "ActivityLogger · Log" }, title: "ActivityLogger", desc: { zh: "自动以项目名加密写入本地 .al2 日志，并即时更新 52 周节奏热力图。", en: "Encrypts project minutes into local .al2 logs and updates the 52-week heatmap." } },
+        code: "com.wanglinwuying.suite.focus.ended",
+        privacy: { zh: "钥匙串 AES-GCM 逐行加密", en: "Keychain AES-GCM encrypted" }
       },
       {
-        tab: { zh: "三合一周报直出", en: "3-in-1 Weekly Report" },
-        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 7 天洞察", en: "CalendarTodo · 7d Insights" }, title: "CalendarTodo", desc: { zh: "聚合自身日程/待办、ActivityLogger 7 天活跃块与墨写今日净增字数。", en: "Combines schedule/todos, ActivityLogger 7d blocks, and MarkWrite daily words." } },
-        channel: "0o600 Snapshot + markwrite://",
-        bridgeLabel: { zh: "聚合导出并拉起", en: "Aggregate & Open" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 一键润色", en: "MarkWrite · Instant Polish" }, title: "墨写 MarkWrite", desc: { zh: "生成带日期的 Markdown 周报文件并直接拉起墨写打开，随时编辑或导 PDF。", en: "Writes the dated Markdown report and opens it immediately in MarkWrite." } },
-        code: "markwrite://open?path=~/Documents/MarkWrite/CalendarTodo-周报-2026-12-25.md",
-        privacy: { zh: "🛡️ 仅读脱敏聚合数字，不碰正文", en: "🛡️ Sanitized metrics only" }
-      },
-      {
-        tab: { zh: "剪贴板直转待办", en: "Clip → NLP Todo" },
-        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · 任意历史", en: "ClipStack · Any History Item" }, title: "ClipStack", desc: { zh: "哪怕是半小时前在微信/邮件里复制的需求，按 ⌘K 即可一键发送给 CalendarTodo。", en: "Turn any older copied message or requirement into a todo directly via ⌘K." } },
-        channel: "calendartodo://add",
-        bridgeLabel: { zh: "自动中英 NLP 解析", en: "Bilingual NLP Parse" },
-        dst: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 提醒入库", en: "CalendarTodo · Reminders Sync" }, title: "CalendarTodo", desc: { zh: "自动解析日期时间、重复规则与优先级，双向同步至 Apple 提醒事项。", en: "Extracts date, recurrence & priority automatically and syncs to Apple Reminders." } },
-        code: "calendartodo://add?title=明天下午3点半%20评审方案%20!高",
-        privacy: { zh: "🛡️ 纯本地规则引擎，无云端 API", en: "🛡️ 100% local rule parser" }
+        tab: { zh: "三合一周报", en: "Weekly Report" },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 7 天洞察", en: "CalendarTodo · Insights" }, title: "CalendarTodo", desc: { zh: "融合日程待办、ActivityLogger 活跃块与墨写今日净增字数，一键导出周报。", en: "Combines schedule, ActivityLogger focus blocks, and MarkWrite daily output." } },
+        channel: "0o600 Snapshot",
+        bridgeLabel: { zh: "导出并拉起润色", en: "Export & Open" },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite", en: "MarkWrite" }, title: "墨写 MarkWrite", desc: { zh: "写入带日期的 Markdown 周报并自动在墨写中打开，便于润色或导出 PDF。", en: "Writes the dated Markdown report and opens it immediately in MarkWrite." } },
+        code: "markwrite://open?path=~/Documents/MarkWrite/周报.md",
+        privacy: { zh: "仅聚合脱敏数字，不触碰正文", en: "Sanitized metrics only" }
       }
     ];
 
     let currentLang = "zh";
     let currentScenario = 0;
+    const themeOrder = ["auto", "light", "dark"];
+    let themeIdx = 0;
 
-    function renderHeatmap() {
-      const el = document.getElementById("alHeatmap");
-      if (!el || el.children.length) return;
-      const pattern = [0,1,2,3,2,4,1,0,2,3,4,3,2,1,3,4,2,1,2,3,4,3,
-                       1,2,3,1,3,2,4,2,1,3,2,4,3,2,1,3,4,2,3,4,2,1,
-                       0,1,2,4,3,2,1,2,3,4,2,1,3,4,3,2,1,2,3,4,3,2,
-                       1,3,2,1,2,4,3,1,0,2,3,4,2,3,1,2,4,3,2,1,3,4,
-                       2,1,3,4,2,1,2,3,4,2,1,3,2,4,3,2,1,3,2,4,3,1];
-      pattern.forEach(lvl => {
-        const d = document.createElement("div");
-        d.className = "hm-cell" + (lvl ? " hm-" + lvl : "");
-        el.appendChild(d);
+    // Authentic macOS Dock wave magnification
+    const dock = document.getElementById("macosDock");
+    const dockApps = Array.from(dock.querySelectorAll(".dock-app"));
+    dock.addEventListener("mousemove", (e) => {
+      dockApps.forEach((app) => {
+        const rect = app.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const dist = Math.abs(e.clientX - center);
+        const factor = Math.max(0, 1 - dist / 150);
+        const scale = 1 + factor * 0.28;
+        const lift = factor * -8;
+        app.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
       });
-    }
+    });
+    dock.addEventListener("mouseleave", () => {
+      dockApps.forEach((app) => { app.style.transform = ""; });
+    });
 
     function renderScenarioTabs() {
       const container = document.getElementById("scenarioTabs");
       container.innerHTML = "";
       scenarios.forEach((sc, idx) => {
         const btn = document.createElement("button");
-        btn.className = "scenario-tab" + (idx === currentScenario ? " active" : "");
+        btn.className = "seg-btn" + (idx === currentScenario ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", idx === currentScenario ? "true" : "false");
         btn.textContent = sc.tab[currentLang];
         btn.onclick = () => { currentScenario = idx; renderScenarioTabs(); renderScenarioDetail(); };
         container.appendChild(btn);
@@ -1538,12 +1437,12 @@
 
     function updateInstallCmd() {
       const checked = Array.from(document.querySelectorAll("#installChecks input:checked")).map(i => i.value);
-      document.querySelectorAll("#installChecks .install-opt").forEach(lbl => {
+      document.querySelectorAll("#installChecks .app-toggle").forEach(lbl => {
         lbl.classList.toggle("checked", lbl.querySelector("input").checked);
       });
       const pre = document.getElementById("installCmd");
       if (!checked.length) {
-        pre.textContent = currentLang === "zh" ? "# 请至少勾选一款应用" : "# Select at least one app above";
+        pre.textContent = currentLang === "zh" ? "# 请至少勾选一款应用" : "# Select at least one app";
         return;
       }
       const lines = ["brew tap wangLinWuYing/tap"];
@@ -1551,13 +1450,23 @@
       pre.textContent = lines.join("\n");
     }
 
+    function updateThemeLabel() {
+      const mode = themeOrder[themeIdx];
+      document.getElementById("themeToggle").textContent = i18n[currentLang]["theme_" + mode];
+    }
+
     function applyLang() {
       document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
       document.getElementById("langToggle").textContent = currentLang === "zh" ? "EN" : "中文";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+        const val = i18n[currentLang][key];
+        if (val) {
+          if (key === "hero_title") el.innerHTML = val;
+          else el.textContent = val;
+        }
       });
+      updateThemeLabel();
       renderScenarioTabs();
       renderScenarioDetail();
       updateInstallCmd();
@@ -1568,13 +1477,10 @@
       applyLang();
     };
 
-    const themeOrder = ["auto", "light", "dark"];
-    let themeIdx = 0;
     document.getElementById("themeToggle").onclick = () => {
       themeIdx = (themeIdx + 1) % themeOrder.length;
-      const mode = themeOrder[themeIdx];
-      document.documentElement.setAttribute("data-theme", mode);
-      document.getElementById("themeToggle").textContent = mode === "auto" ? "◐" : (mode === "light" ? "☀" : "☾");
+      document.documentElement.setAttribute("data-theme", themeOrder[themeIdx]);
+      updateThemeLabel();
     };
 
     document.querySelectorAll("#installChecks input").forEach(inp => {
@@ -1586,16 +1492,15 @@
       try {
         await navigator.clipboard.writeText(text);
         this.textContent = i18n[currentLang].btn_copied;
-        setTimeout(() => { this.textContent = i18n[currentLang].btn_copy; }, 1600);
+        setTimeout(() => { this.textContent = i18n[currentLang].btn_copy; }, 1500);
       } catch (_) {}
     };
 
-    document.querySelectorAll(".copy-cask").forEach(btn => {
+    document.querySelectorAll(".tile-copy").forEach(btn => {
       btn.addEventListener("click", async () => {
         const cask = btn.getAttribute("data-cask");
-        const cmd = `brew install --cask wangLinWuYing/tap/${cask}`;
         try {
-          await navigator.clipboard.writeText(cmd);
+          await navigator.clipboard.writeText(`brew install --cask wangLinWuYing/tap/${cask}`);
           const orig = btn.textContent;
           btn.textContent = i18n[currentLang].btn_copied;
           setTimeout(() => { btn.textContent = orig; }, 1400);
@@ -1603,34 +1508,22 @@
       });
     });
 
-    async function hydrateLiveGitHubMeta() {
-      const els = document.querySelectorAll(".live-meta[data-repo]");
+    async function hydrateLiveVersions() {
+      const els = document.querySelectorAll(".tile-version[data-repo]");
       await Promise.all(Array.from(els).map(async el => {
         const repo = el.getAttribute("data-repo");
         try {
-          const [repoRes, relRes] = await Promise.all([
-            fetch(`https://api.github.com/repos/wangLinWuYing/${repo}`),
-            fetch(`https://api.github.com/repos/wangLinWuYing/${repo}/releases/latest`)
-          ]);
-          const parts = [];
-          if (relRes.ok) {
-            const rel = await relRes.json();
-            if (rel.tag_name) parts.push(rel.tag_name);
+          const res = await fetch(`https://api.github.com/repos/wangLinWuYing/${repo}/releases/latest`);
+          if (res.ok) {
+            const rel = await res.json();
+            if (rel.tag_name) el.textContent = rel.tag_name;
           }
-          if (repoRes.ok) {
-            const info = await repoRes.json();
-            if (typeof info.stargazers_count === "number" && info.stargazers_count > 0) {
-              parts.push(`★ ${info.stargazers_count}`);
-            }
-          }
-          if (parts.length) el.textContent = parts.join(" · ");
         } catch (_) {}
       }));
     }
 
-    renderHeatmap();
     applyLang();
-    hydrateLiveGitHubMeta();
+    hydrateLiveVersions();
   </script>
 </body>
 </html>
