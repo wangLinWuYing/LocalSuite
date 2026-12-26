@@ -32,7 +32,7 @@
 | URL | 说明 | 参数 |
 | --- | --- | --- |
 | `markwrite://open?path=<absPath>&line=<N>` | 在墨写中打开指定 Markdown 文件（可选定位行号） | `path`（支持 `~` 展开），`line`（可选，1-based） |
-| `markwrite://append?text=<content>&file=<absPath>&source=<app>` | 向指定文件或当前工作区 `素材收集.md` 追加一段带时间戳的素材块，并打开展示 | `text`（必填），`file`（可选，默认当前工作区/文稿目录下的 `素材收集.md`），`source`（可选来源标注） |
+| `markwrite://append?text=<content>&image=<absPath>&file=<absPath>&source=<app>` | 向指定文件或当前工作区 `素材收集.md` 追加一段带时间戳的素材块并打开展示；若传 `image`，自动将截图落盘至同级 `assets/` 并插入 Markdown 图片与 OCR 引文 | `text` 与 `image` 至少提供一个；`file`（可选，默认 `素材收集.md`）；`source`（可选来源标注） |
 | `markwrite://focus?enabled=1` | 切换当前活动窗口的专注模式 | `enabled`（`1`/`true` 或 `0`/`false`，省略则切换） |
 
 ### 1.4 `activitylogger://`

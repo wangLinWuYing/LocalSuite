@@ -579,6 +579,17 @@
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-meta {
+      font-size: 11px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
     }
 
     .app-scheme {
@@ -1049,7 +1060,7 @@
                 <img src="assets/icons/clipstack.png" alt="ClipStack" />
                 <div>
                   <div class="app-stage" data-i18n="cs_stage">01 · 捕获与素材</div>
-                  <div class="app-name">ClipStack</div>
+                  <div class="app-name">ClipStack <span class="live-meta" data-repo="ClipStack"></span></div>
                 </div>
               </div>
               <span class="app-scheme">clipstack://</span>
@@ -1079,7 +1090,7 @@
                 <img src="assets/icons/calendartodo.png" alt="CalendarTodo" />
                 <div>
                   <div class="app-stage" data-i18n="ct_stage">02 · 规划与专注</div>
-                  <div class="app-name">CalendarTodo</div>
+                  <div class="app-name">CalendarTodo <span class="live-meta" data-repo="CalendarTodo"></span></div>
                 </div>
               </div>
               <span class="app-scheme">calendartodo://</span>
@@ -1109,7 +1120,7 @@
                 <img src="assets/icons/markwrite.png" alt="墨写 MarkWrite" />
                 <div>
                   <div class="app-stage" data-i18n="mw_stage">03 · 深度创作与交稿</div>
-                  <div class="app-name">墨写 MarkWrite</div>
+                  <div class="app-name">墨写 MarkWrite <span class="live-meta" data-repo="MarkWrite"></span></div>
                 </div>
               </div>
               <span class="app-scheme">markwrite://</span>
@@ -1139,7 +1150,7 @@
                 <img src="assets/icons/activitylogger.png" alt="ActivityLogger" />
                 <div>
                   <div class="app-stage" data-i18n="al_stage">04 · 观测与复盘</div>
-                  <div class="app-name">ActivityLogger</div>
+                  <div class="app-name">ActivityLogger <span class="live-meta" data-repo="ActivityLogger"></span></div>
                 </div>
               </div>
               <span class="app-scheme">activitylogger://</span>
@@ -1424,13 +1435,22 @@
 
     const scenarios = [
       {
-        tab: { zh: "素材直达墨写", en: "Clip → MarkWrite" },
-        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K 动作", en: "ClipStack · ⌘K Action" }, title: "ClipStack", desc: { zh: "选中任意剪贴文本、链接或图片 OCR 识别文字，按 ⌘K 选择「发送到墨写素材箱」。", en: "Select any text, link, or OCR snippet and trigger 'Send to MarkWrite Inbox' via ⌘K." } },
+        tab: { zh: "截图+OCR直达墨写", en: "Screenshot + OCR → MarkWrite" },
+        src: { icon: "assets/icons/clipstack.png", role: { zh: "ClipStack · ⌘K 动作", en: "ClipStack · ⌘K Action" }, title: "ClipStack", desc: { zh: "选中任意文本、链接或截图，按 ⌘K 一键发送到墨写素材箱（截图自动附 Vision OCR 文字）。", en: "Send any text, link, or screenshot + Vision OCR text directly to MarkWrite Inbox via ⌘K." } },
         channel: "markwrite://append",
-        bridgeLabel: { zh: "URL Scheme 点对点写入", en: "Direct URL Scheme" },
-        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 自动追加", en: "MarkWrite · Auto Append" }, title: "墨写 MarkWrite", desc: { zh: "附来源 App 与时间戳写入工作区 素材收集.md，并自动前置滚动到最新摘录处。", en: "Appends a timestamped quote block to 素材收集.md and focuses the window." } },
-        code: "markwrite://append?text=灵感摘录&source=WeChat",
+        bridgeLabel: { zh: "图片落盘 + OCR 引文", en: "Asset Copy + OCR Quote" },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 自动归档", en: "MarkWrite · Auto Archive" }, title: "墨写 MarkWrite", desc: { zh: "自动把截图复制到工作区 assets/，向 素材收集.md 插入图片语法与 OCR 引文并前置聚焦。", en: "Copies the image to workspace assets/, appends Markdown image + OCR quote, and focuses the editor." } },
+        code: "markwrite://append?image=/.../clip.png&text=OCR识别文字&source=Safari",
         privacy: { zh: "🛡️ 保险箱与阅后即焚条目自动屏蔽", en: "🛡️ Vault & burn entries blocked" }
+      },
+      {
+        tab: { zh: "写作待办字数进度", en: "Chapter Goal Progress" },
+        src: { icon: "assets/icons/calendartodo.png", role: { zh: "CalendarTodo · 待办卡片", en: "CalendarTodo · Todo Card" }, title: "CalendarTodo", desc: { zh: "新建待办时一键绑定墨写 .md 章节并设置目标字数，卡片内实时显示字数进度条。", en: "Bind any MarkWrite .md chapter with a target word count to see live progress right on the todo card." } },
+        channel: "markwrite://open",
+        bridgeLabel: { zh: "点击直达章节编辑", en: "Click to Open Chapter" },
+        dst: { icon: "assets/icons/markwrite.png", role: { zh: "墨写 MarkWrite · 续写", en: "MarkWrite · Resume Writing" }, title: "墨写 MarkWrite", desc: { zh: "点击卡片直接通过 markwrite://open 拉起墨写打开该章节，保存后自动同步字数与里程碑。", en: "Clicking opens the exact chapter in MarkWrite; saving updates word progress & milestones." } },
+        code: "墨写: ~/Documents/书稿/01_退回的信.md  ·  目标: 2000 → 1420 / 2000 字",
+        privacy: { zh: "🛡️ 仅经 Apple 提醒事项备注本地同步", en: "🛡️ Native Reminders notes sync" }
       },
       {
         tab: { zh: "开会防共享社死", en: "Meeting Auto-Incognito" },
@@ -1583,8 +1603,34 @@
       });
     });
 
+    async function hydrateLiveGitHubMeta() {
+      const els = document.querySelectorAll(".live-meta[data-repo]");
+      await Promise.all(Array.from(els).map(async el => {
+        const repo = el.getAttribute("data-repo");
+        try {
+          const [repoRes, relRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/wangLinWuYing/${repo}`),
+            fetch(`https://api.github.com/repos/wangLinWuYing/${repo}/releases/latest`)
+          ]);
+          const parts = [];
+          if (relRes.ok) {
+            const rel = await relRes.json();
+            if (rel.tag_name) parts.push(rel.tag_name);
+          }
+          if (repoRes.ok) {
+            const info = await repoRes.json();
+            if (typeof info.stargazers_count === "number" && info.stargazers_count > 0) {
+              parts.push(`★ ${info.stargazers_count}`);
+            }
+          }
+          if (parts.length) el.textContent = parts.join(" · ");
+        } catch (_) {}
+      }));
+    }
+
     renderHeatmap();
     applyLang();
+    hydrateLiveGitHubMeta();
   </script>
 </body>
 </html>
